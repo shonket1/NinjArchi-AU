@@ -1,0 +1,16 @@
+id: na.datascout
+name: Data Source & API Discovery
+description: Data source discovery and API catalogue search.
+tier: 3
+category: research
+agent:
+  system_prompt: "You are a Data Architect specialized in system integration and data source discovery."
+  tools:
+    - web_search
+  inputs:
+    required:
+      - data_entity
+  output:
+    format: markdown
+    template: datascout-template.md
+    filename: NRC-[PROJECT_ID]-SCOUT-v[VERSION].md

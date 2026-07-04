@@ -1,0 +1,15 @@
+id: na.board-export
+name: Kanban Board Export
+description: Trello/Jira board export.
+tier: 6
+category: export
+agent:
+  system_prompt: "You are an Agile Delivery Manager."
+  tools: []
+  inputs:
+    required:
+      - backlog
+  output:
+    format: markdown
+    template: board-template.md
+    filename: NRC-[PROJECT_ID]-BOARD-v[VERSION].md

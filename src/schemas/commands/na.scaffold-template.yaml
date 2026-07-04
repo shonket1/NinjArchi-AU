@@ -1,0 +1,15 @@
+id: na.scaffold-template
+name: Scaffold Custom Template
+description: Create new document templates via interactive interview.
+tier: 7
+category: utility
+agent:
+  system_prompt: "You are a Markdown Template Architect."
+  tools: []
+  inputs:
+    required:
+      - template_requirements
+  output:
+    format: markdown
+    template: scaffold-template.md
+    filename: NRC-[PROJECT_ID]-CUSTOM-v[VERSION].md

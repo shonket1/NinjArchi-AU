@@ -1,0 +1,17 @@
+FROM node:20-alpine
+WORKDIR /app
+
+# The backend requires access to the root repo files (like ninjarchi-claude/)
+COPY package*.json ./
+COPY ninjarchi-showcase-app/backend/package*.json ./ninjarchi-showcase-app/backend/
+
+# Install dependencies
+RUN cd ninjarchi-showcase-app/backend && npm ci
+
+# Copy the rest of the files (we need the core logic files too)
+COPY . .
+
+WORKDIR /app/ninjarchi-showcase-app/backend
+
+EXPOSE 3001
+CMD ["npm", "start"]

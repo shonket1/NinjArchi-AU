@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="au-template">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){var t=localStorage.getItem('ninjarchi-theme');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='light')document.documentElement.classList.add('light-mode');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark-mode')})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="NinjArchi AI Command Reference - 68 AI commands for enterprise architecture governance, with sortable table, filters, and dependency matrix.">
+    <title>AI Command Reference - NinjArchi</title>
+    <meta name="keywords" content="NinjArchi commands, enterprise architecture commands, governance toolkit, command reference, dependency matrix, AI architecture, Australian government, DTA">
+    <meta name="author" content="NinjArchi">
+    <meta property="og:title" content="Command Reference - NinjArchi">
+    <meta property="og:description" content="68 AI commands for enterprise architecture governance, with sortable table, filters, and dependency matrix.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ninjarchi.org/commands.html">
+    <meta property="og:site_name" content="NinjArchi">
+    <meta property="og:image" content="https://ninjarchi.org/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Command Reference - NinjArchi">
+    <meta name="twitter:description" content="68 AI commands for enterprise architecture governance, with sortable table, filters, and dependency matrix.">
+    <meta name="twitter:image" content="https://ninjarchi.org/og-image.png">
+    <link rel="canonical" href="https://ninjarchi.org/commands.html">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="heroes.css">
+
+    <style>
+        :root {
+            --au-blue: #002b7f;
+            --au-red: #ce1126;
+            --au-text: #0b0c0c;
+            --au-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            color: var(--au-text);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .au-header {
+            background: var(--au-blue);
+            color: white;
+            padding: 1rem 0;
+            border-bottom: 4px solid var(--au-red);
+        }
+
+        .au-header__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .au-header__brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .au-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .govuk-heading-l { font-size: 2.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+        .govuk-heading-m { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+        .govuk-body { font-size: 1.125rem; margin-bottom: 1rem; }
+        .govuk-link { color: var(--au-blue); text-decoration: underline; }
+        
+        .app-nav-bar { background: #000; color: #fff; padding: 0.5rem 0; }
+        .app-nav-bar__list { display: flex; list-style: none; padding: 0; margin: 0; gap: 1rem; }
+        .app-nav-bar__item a { color: #fff; text-decoration: none; font-weight: 700; }
+
+        /* Command Table */
+        .app-command-table-container { overflow-x: auto; margin: 1.5rem 0; }
+        .app-command-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+        .app-command-table th, .app-command-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #b1b4b6; }
+        .app-command-table th { background: #f3f2f1; font-weight: 700; }
+        .app-command-table code { background: #f3f2f1; padding: 0.125rem 0.375rem; font-family: monospace; }
+
+        /* Status Tags */
+        .app-status-tag {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2px;
+        }
+        .app-status-live { background: #00703c; color: white; }
+        .app-status-beta { background: #1d70b8; color: white; }
+        .app-status-alpha { background: #f47738; color: white; }
+
+        .app-footer {
+            background: var(--au-blue);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 4px solid var(--au-red);
+        }
+    </style>
+</head>
+<body>
+    <header class="au-header">
+        <div class="au-header__container">
+            <a href="index.html" class="au-header__brand">NinjArchi</a>
+            <nav class="app-nav-bar">
+                <ul class="app-nav-bar__list">
+                    <li class="app-nav-bar__item"><a href="commands.html">AI Commands</a></li>
+                    <li class="app-nav-bar__item"><a href="use-cases.html">Example Projects</a></li>
+                    <li class="app-nav-bar__item"><a href="guides.html">Guides</a></li>
+                    <li class="app-nav-bar__item"><a href="roles.html">Roles</a></li>
+                    <li class="app-nav-bar__item"><a href="getting-started.html">Getting Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="au-container">
+        <h1 class="govuk-heading-l">AI Command Reference</h1>
+        <p class="govuk-body">NinjArchi provides 68 specialized AI commands to generate Australian Government architecture artifacts.</p>
+
+        <div class="app-command-table-container">
+            <table class="app-command-table">
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Description</th>
+                        <th>Maturity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>/ninjarchi.start</code></td>
+                        <td>Get oriented with NinjArchi — check project status and available next steps</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.init</code></td>
+                        <td>Initialize project structure for Australian Government delivery</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.principles</code></td>
+                        <td>Create architecture principles aligned with DTA and ACSC standards</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.stakeholders</code></td>
+                        <td>Analyze APS stakeholders, SROs, and policy owners</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.requirements</code></td>
+                        <td>Generate BR/FR/NFR artifacts with Australian accessibility and security defaults</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.risk</code></td>
+                        <td>Create AS/NZS ISO 31000:2018 compliant risk registers</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.sbc</code></td>
+                        <td>Generate Strategic Business Cases using the AU 5-case model</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.au-essential8</code></td>
+                        <td>Assess design against ACSC Essential Eight Maturity Model</td>
+                        <td><span class="app-status-tag app-status-beta">Beta</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.au-privacy</code></td>
+                        <td>Generate Privacy Impact Assessment for the Privacy Act 1988 (APPs)</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.au-dta</code></td>
+                        <td>Evaluate evidence for DTA Digital Service Standard v2.0 (10 criteria)</td>
+                        <td><span class="app-status-tag app-status-beta">Beta</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.au-irap</code></td>
+                        <td>Perform gap analysis against ASD ISM and IRAP requirements</td>
+                        <td><span class="app-status-tag app-status-beta">Beta</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.diagram</code></td>
+                        <td>Generate C4 context and container diagrams with Mermaid</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.data-model</code></td>
+                        <td>Design logical data models with Australian data residency mapping</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>/ninjarchi.evaluate</code></td>
+                        <td>Score vendor proposals against Commonwealth Procurement Rules (CPRs)</td>
+                        <td><span class="app-status-tag app-status-live">Live</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="govuk-body"><em>Note: This is a summary table. For the full list of 68 commands and their dependencies, refer to the <a href="guides/aus-standards-map.md">Standards Map Guide</a>.</em></p>
+    </div>
+
+    <footer class="app-footer">
+        <div class="au-container">
+            <p>&copy; 2026 NinjArchi Toolkit. Built for Australian Government and Enterprise architects.</p>
+        </div>
+    </footer>
+</body>
+</html>

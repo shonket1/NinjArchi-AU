@@ -1,0 +1,48 @@
+# Exclude development and non-essential paths from the Docker image
+
+# Git
+.git
+.gitignore
+.github
+
+# Private / local-only
+private-strategy/
+scratch/
+research/
+Marketing/
+
+# Test output and caches
+tests/*/output/
+.converter_cache.json
+.ninjarchi-debug/
+.tmp*
+
+# Python build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv
+venv/
+env/
+
+# Node dev artefacts (root-level, not the backend itself)
+node_modules/
+
+# Docs site (not needed at runtime)
+docs/
+mkdocs.yml
+ninjarchi-audit-report.xlsx
+scripts/generate-audit-xlsx.js
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Secrets
+.env
+.env.*

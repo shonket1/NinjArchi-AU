@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ninjarchi Agent Specification",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the agent (e.g., agent.sentry)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the agent."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["sentry", "strike", "analyst"],
+      "description": "The category/type of the agent."
+    },
+    "description": {
+      "type": "string",
+      "description": "A brief explanation of what the agent does."
+    },
+    "trigger_events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Events that trigger this agent to run (e.g., file_changed, command_executed)."
+    },
+    "memory_access": {
+      "type": "object",
+      "properties": {
+        "read": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Paths or scopes the agent has access to read or write."
+    },
+    "tool_permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of tools this agent is permitted to use."
+    },
+    "logic": {
+      "type": "object",
+      "properties": {
+        "prompt_template": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": ["action"]
+          }
+        }
+      }
+    }
+  },
+  "required": ["id", "name", "type", "trigger_events", "tool_permissions"]
+}

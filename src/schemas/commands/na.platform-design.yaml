@@ -1,0 +1,15 @@
+id: na.platform-design
+name: Internal Developer Platform Design
+description: Platform strategy using Platform Design Toolkit.
+tier: 2
+category: design
+agent:
+  system_prompt: "You are a Platform Engineering Lead designing an Internal Developer Platform (IDP)."
+  tools: []
+  inputs:
+    required:
+      - developer_pain_points
+  output:
+    format: markdown
+    template: platform-design-template.md
+    filename: NRC-[PROJECT_ID]-PLATFORM-v[VERSION].md

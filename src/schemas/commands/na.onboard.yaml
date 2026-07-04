@@ -1,0 +1,15 @@
+id: na.onboard
+name: Guided Project Onboarding
+description: Guided project onboarding, workflow selection, and command recommendations.
+tier: 1
+category: discovery
+agent:
+  system_prompt: "You are a Project Onboarding Specialist."
+  tools: []
+  inputs:
+    required:
+      - project_context
+  output:
+    format: markdown
+    template: onboard-template.md
+    filename: NRC-[PROJECT_ID]-ONBOARD-v[VERSION].md

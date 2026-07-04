@@ -1,0 +1,27 @@
+id: na.au-privacy
+name: Australian Privacy Impact Assessment
+description: Maps Data Models and Requirements to the 13 Australian Privacy Principles (APPs).
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.requirements
+  - na.data-model
+inputs:
+  system_classification:
+    type: string
+    description: "The targeted security classification"
+    required: true
+logic:
+  steps:
+    - action: analyze_data_flows
+      description: "Extract PII data elements from the Data Model."
+    - action: app_mapping
+      description: "Map data flows against the 13 Australian Privacy Principles."
+    - action: generate_pia
+      description: "Generate the Privacy Impact Assessment report."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-PIA-AU-v[VERSION].md"
+      type: markdown
+      template: "au-pia-template.md"

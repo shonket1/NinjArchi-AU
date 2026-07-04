@@ -1,0 +1,43 @@
+id: na.requirements
+name: Requirements Generation
+description: Create comprehensive business and technical requirements
+tier: 3
+region: global
+category: design
+dependencies:
+  - na.stakeholders
+inputs:
+  project_id:
+    type: string
+    description: "Project ID or feature, e.g. '001', 'authentication module'"
+    required: false
+logic:
+  steps:
+    - action: identify_project
+      description: "Find the project or create a new one using NinjaArchi Project Context"
+    - action: read_artifacts
+      description: "Read mandatory STKE artifact and optional PRIN, RISK, SBC, PLAN artifacts"
+    - action: read_external_docs
+      description: "Read external documents and global policies"
+    - action: read_template
+      description: "Read requirements-template.md file"
+    - action: generate_requirements
+      description: "Generate Business, Functional, Non-Functional, Integration, and Data requirements"
+    - action: ensure_traceability
+      description: "Ensure each requirement has ID, statement, acceptance criteria, priority, and rationale"
+    - action: align_goals
+      description: "Align requirements with stakeholder goals and architecture principles"
+    - action: resolve_conflicts
+      description: "Identify and resolve conflicting requirements based on stakeholder conflict analysis"
+    - action: detect_version
+      description: "Check for existing NRC-[PROJECT_ID]-REQ-v*.md and determine version increment"
+    - action: populate_fields
+      description: "Populate document control fields, revision history, and metadata footer"
+    - action: output_summary_only
+      description: "Output only a concise summary and write the full document to file to save token limits"
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-REQ-v[VERSION].md"
+      type: "markdown"
+      template: "requirements-template.md"
+  state_updates: []

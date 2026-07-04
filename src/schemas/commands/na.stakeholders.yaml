@@ -1,0 +1,37 @@
+id: na.stakeholders
+name: Stakeholder Analysis
+description: Analyze stakeholder drivers, goals, and measurable outcomes
+tier: 0
+region: global
+category: planning
+dependencies:
+  - na.principles
+inputs:
+  project_id:
+    type: string
+    description: "Project ID or group, e.g. '001', 'senior leadership'"
+    required: false
+logic:
+  steps:
+    - action: identify_project
+      description: "Use NinjaArchi Project Context to find the project or create a new one"
+    - action: read_template
+      description: "Read stakeholder-drivers-template.md"
+    - action: read_artifacts
+      description: "Read existing PRIN and REQ artifacts from project context"
+    - action: read_external_docs
+      description: "Read external org charts or governance structures"
+    - action: analyze_stakeholders
+      description: "Identify stakeholders, map drivers to goals, goals to outcomes, and create traceability matrix"
+    - action: create_engagement_plan
+      description: "Define engagement plan, messaging, and governance"
+    - action: populate_fields
+      description: "Populate document control fields, revision history, and metadata footer"
+    - action: summarize
+      description: "Provide a summary of identified stakeholders, goals, conflicts, and next steps"
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-STKE-v[VERSION].md"
+      type: "markdown"
+      template: "stakeholder-drivers-template.md"
+  state_updates: []

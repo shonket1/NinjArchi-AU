@@ -1,0 +1,20 @@
+id: na.framework-comparison
+name: Framework Comparison Matrix
+description: Generate a comparative analysis between TOGAF ADM, NIST Cybersecurity Framework / RMF, and APRA CPS 230.
+tier: 10
+region: au
+category: architecture
+dependencies:
+  - na.strategy
+  - na.cps-230
+inputs: {}
+logic:
+  steps:
+    - action: analyze_frameworks
+      description: "Compare TOGAF, NIST, and CPS 230 frameworks."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-FRAMEWORK-COMPARISON-v[VERSION].md"
+      type: markdown
+      template: "framework-comparison-template.md"
+  state_updates: []

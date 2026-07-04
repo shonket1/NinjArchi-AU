@@ -1,0 +1,15 @@
+id: na.statement-of-work
+name: Statement of Work (SOW)
+description: Statement of Work for RFP.
+tier: 3
+category: procurement
+agent:
+  system_prompt: "You are an IT Procurement Specialist."
+  tools: []
+  inputs:
+    required:
+      - project_scope
+  output:
+    format: markdown
+    template: sow-template.md
+    filename: NRC-[PROJECT_ID]-SOW-v[VERSION].md

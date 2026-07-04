@@ -1,0 +1,54 @@
+{
+  "name": "ninjarchi",
+  "version": "1.3.0",
+  "description": "NinjArchi - Enterprise Architecture Governance & Vendor Procurement Toolkit - 68 commands for architecture artifacts, vendor procurement, and compliance",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "aws-knowledge": {
+      "httpUrl": "https://knowledge-mcp.global.api.aws"
+    },
+    "microsoft-learn": {
+      "httpUrl": "https://learn.microsoft.com/api/mcp"
+    },
+    "google-developer-knowledge": {
+      "httpUrl": "https://developerknowledge.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${GOOGLE_API_KEY}"
+      }
+    },
+    "datacommons-mcp": {
+      "httpUrl": "https://api.datacommons.org/mcp",
+      "headers": {
+        "X-API-Key": "${DATA_COMMONS_API_KEY}"
+      }
+    },
+    "govreposcrape": {
+      "httpUrl": "https://govreposcrape-api-1060386346356.us-central1.run.app/mcp"
+    }
+  },
+  "themes": [
+    {
+      "name": "ninjarchi",
+      "type": "custom",
+      "background": {
+        "primary": "#0b0c0c"
+      },
+      "text": {
+        "primary": "#f0f0f0",
+        "secondary": "#b1b4b6",
+        "link": "#1d70b8"
+      },
+      "status": {
+        "success": "#00703c",
+        "warning": "#f47738",
+        "error": "#d4351c"
+      },
+      "border": {
+        "default": "#505a5f"
+      },
+      "ui": {
+        "comment": "#a0a8b0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+> **Template Origin**: Official | **NinjArchi Version**: [VERSION] | **Command**: `/ninjarchi.hld-review`
+
+# [PROJECT_ID] - High-Level Design (HLD) Review
+
+## 1. Review Overview
+
+**HLD Under Review**: [Link or reference to HLD document]  
+**Submitted By**: [Team / Vendor]  
+**Review Date**: [DATE]  
+**Reviewers**: [List of ARB members]
+
+**Overall Verdict**: **APPROVED** / **APPROVED WITH CONDITIONS** / **REJECTED**
+
+## 2. Executive Summary
+
+**Overall RAG Status**: Green / Amber / Red
+
+**Summary**:
+[2–4 sentence summary of the review outcome, key strengths, and critical issues]
+
+**Key Strengths**:
+- [Strength 1]
+- [Strength 2]
+
+**Critical Issues / Blockers**:
+- [Issue 1 – must be resolved before proceeding]
+- [Issue 2 – must be resolved before proceeding]
+
+**Conditions for Approval**:
+1. [Specific condition]
+2. [Specific condition]
+
+**Recommendation**:
+[Clear statement on next steps]
+
+## 3. Traceability to Strategic Intent
+
+| Artefact                  | Link                          | Alignment          | Notes |
+|---------------------------|-------------------------------|--------------------|-------|
+| Strategic Business Case   | [Link to SBC]                 | Strong / Partial / Weak | |
+| Architecture Decisions    | [Link to ADRs]                | Strong / Partial / Weak | |
+| Risk Register             | [Link to Risk Register]       | Strong / Partial / Weak | |
+| Previous Governance Outputs | [e.g. IRAP, Essential Eight] | Strong / Partial / Weak | |
+
+## 4. Pillar-by-Pillar Assessment
+
+### 4.1 Security & Compliance
+**Status**: Green / Amber / Red
+
+**Assessment**:
+[Evaluation of Zero Trust, MFA, encryption, data sovereignty, ISM alignment, HCF hosting tier, etc.]
+
+**Key Gaps**:
+- [Gap 1]
+- [Gap 2]
+
+**SABSA Business Risk**:
+[Translate technical gaps into business impact and potential financial/operational consequence]
+
+### 4.2 Cost Optimisation & FinOps
+**Status**: Green / Amber / Red
+
+**Assessment**:
+[Evaluation of reuse (Digital Marketplace / AGA), TCO, data egress, licensing, and cost control mechanisms]
+
+**Key Concerns**:
+- [Concern]
+
+### 4.3 Operational Excellence & Resilience
+**Status**: Green / Amber / Red
+
+**Assessment**:
+[Evaluation of observability, runbooks, disaster recovery, RTO/RPO alignment with business criticality, and single points of failure]
+
+### 4.4 Sustainability
+**Status**: Green / Amber / Red
+
+**Assessment**:
+[Carbon emissions considerations and alignment with Net Zero / TPG24-29 requirements, if material]
+
+## 5. AGA, HCF & Regulatory Compliance Status
+
+| Area                        | Status     | Comments |
+|-----------------------------|------------|----------|
+| Australian Government Architecture (AGA) Reuse | Green / Amber / Red | |
+| Hosting Certification Framework (HCF) Tier     | Green / Amber / Red | Strategic / Assured / Non-compliant |
+| ISM / IRAP Alignment                           | Green / Amber / Red | |
+| Digital Service Standard v2.0                  | Green / Amber / Red | |
+
+## 6. TCO & Remediation Impact
+
+**Estimated Additional Cost to Address Issues**: $[X]k – $[Y]k (CapEx) + $[X]k/year (OpEx)
+
+**Major Remediation Items**:
+
+| Issue                        | Estimated TCO Impact          | Priority | Target Phase |
+|------------------------------|-------------------------------|----------|--------------|
+| [Issue 1]                    | $[X]k CapEx + $[Y]k OpEx      | High     | [Phase]      |
+| [Issue 2]                    | $[X]k CapEx                   | Medium   | [Phase]      |
+
+## 7. Prioritised Remediation Roadmap
+
+| ID   | Issue / Gap                     | Recommended Action                          | Priority | Owner          | Target Date |
+|------|---------------------------------|---------------------------------------------|----------|----------------|-------------|
+| HLD-01 | [Issue]                         | [Action]                                    | High     | [Role]         | [Date]      |
+| HLD-02 | [Issue]                         | [Action]                                    | Medium   | [Role]         | [Date]      |
+
+## 8. Architecture Review Board Decision
+
+**Final Decision**: **APPROVED** / **APPROVED WITH CONDITIONS** / **REJECTED**
+
+**Conditions** (if applicable):
+1. [Condition 1 – must be met before Detailed Design]
+2. [Condition 2 – must be met before Detailed Design]
+
+**Target Resubmission Date** (if rejected or conditional): [DATE]
+
+**ARB Sign-off**:
+
+| Role                    | Name          | Decision          | Date       |
+|-------------------------|---------------|-------------------|------------|
+| ARB Chair               | [Name]        | Approve / Reject  | [DATE]     |
+| Security Architect      | [Name]        | Approve / Reject  | [DATE]     |
+| Domain Architect        | [Name]        | Approve / Reject  | [DATE]     |
+| Infrastructure Architect| [Name]        | Approve / Reject  | [DATE]     |
+
+---
+
+**Compliance Disclaimer**  
+This document was generated by an AI architecture assistant as an internal Architecture Review Board assessment tool. It does not constitute formal architectural approval or certified advice. All High-Level Designs must undergo formal ARB review and approval in accordance with organisational governance processes.
+
+**AI-Generated Content Warning**  
+Always validate technical feasibility, cost estimates, and compliance assessments with qualified architects and subject matter experts before using this output to support formal design approval or funding decisions.
+
+---
+
+> **Generated by**: NinjArchi Documentation Pipeline  
+> **Region / Framework**: Australia (TOGAF / SABSA / AGA / HCF / Digital Service Standard)  
+> **Command**: `/ninjarchi.hld-review`  
+> **Document Version**: [VERSION]  
+> **Assessment Type**: Internal High-Level Design Architecture Review Board Assessment

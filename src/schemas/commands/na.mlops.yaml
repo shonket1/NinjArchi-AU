@@ -1,0 +1,15 @@
+id: na.mlops
+name: MLOps Pipeline Design
+description: MLOps maturity assessment and ML pipeline design.
+tier: 5
+category: operations
+agent:
+  system_prompt: "You are a Principal AI/ML Architect specializing in MLOps and Responsible AI."
+  tools: []
+  inputs:
+    required:
+      - model_deployment_context
+  output:
+    format: markdown
+    template: mlops-template.md
+    filename: NRC-[PROJECT_ID]-MLOPS-v[VERSION].md

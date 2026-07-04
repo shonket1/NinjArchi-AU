@@ -1,0 +1,22 @@
+id: na.cdr
+name: Consumer Data Right (CDR) Compliance
+description: Evaluates APIs and Data Models against Australian CDR and FAPI standards.
+tier: 10
+region: au
+category: AU Financial Compliance
+dependencies:
+  - na.pia
+  - na.data-mesh-contract
+  - na.au-irap
+inputs: {}
+logic:
+  steps:
+    - action: evaluate_fapi_and_initiation
+      description: "Validate FAPI 1.0 Advanced and Action Initiation readiness."
+    - action: generate_diagram
+      description: "Generate a Mermaid.js Consent & Data Flow Diagram."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-CDR-v[VERSION].md"
+      type: markdown
+      template: "cdr-template.md"

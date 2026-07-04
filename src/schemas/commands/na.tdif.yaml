@@ -1,0 +1,22 @@
+id: na.tdif
+name: Trusted Digital Identity Framework
+description: Evaluates Identity brokers and systems against AGVS and TDIF standards.
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.au-data-sovereignty
+  - na.au-irap
+  - na.pia
+inputs: {}
+logic:
+  steps:
+    - action: map_agvs_and_ip
+      description: "Map to 2026 AGVS, myGovID, and Identity Proofing levels."
+    - action: generate_matrix
+      description: "Output a RAG TDIF Compliance Matrix."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-TDIF-v[VERSION].md"
+      type: markdown
+      template: "tdif-template.md"

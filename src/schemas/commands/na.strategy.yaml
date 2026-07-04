@@ -1,0 +1,17 @@
+id: na.strategy
+name: Enterprise Architecture Strategy
+description: Generate an Enterprise Architecture strategy document.
+tier: 1
+category: strategy
+agent:
+  system_prompt: "You are a Chief Enterprise Architect tasked with developing a holistic architectural strategy."
+  tools: []
+  inputs:
+    required:
+      - business_goals
+    optional:
+      - constraints
+  output:
+    format: markdown
+    template: strategy-template.md
+    filename: NRC-[PROJECT_ID]-STRAT-v[VERSION].md

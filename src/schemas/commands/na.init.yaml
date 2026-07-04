@@ -1,0 +1,22 @@
+id: na.init
+name: Project Initialization
+description: Initialize NinjaArchi project structure for enterprise architecture governance
+tier: 0
+region: global
+category: setup
+inputs:
+  project_name:
+    type: string
+    description: "Project name, e.g. 'NHS Appointment System'"
+    required: false
+logic:
+  steps:
+    - action: check_existing_project
+      description: "Look for projects/ directory in the current working directory"
+    - action: create_structure
+      description: "Create directories projects/000-global/policies/ and projects/000-global/external/"
+    - action: provide_next_steps
+      description: "Provide next steps message to user"
+outputs:
+  state_updates: []
+  artifacts: []

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="au-template">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){var t=localStorage.getItem('ninjarchi-theme');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='light')document.documentElement.classList.add('light-mode');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark-mode')})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="NinjArchi Example Projects - Browse AI-generated architecture documentation from 18 public test scenarios covering health, AI, cloud, digital services, and more.">
+    <title>Example Projects - NinjArchi (AU)</title>
+    <meta name="keywords" content="NinjArchi examples, architecture documentation examples, AI-generated architecture, Australian Government projects, test projects">
+    <meta name="author" content="NinjArchi">
+
+    <!-- Generic Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.min.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="heroes.css">
+
+    <style>
+        :root {
+            --au-blue: #002b7f;
+            --au-red: #ce1126;
+            --au-grey: #f4f4f4;
+            --bg-page: #ffffff;
+            --text-primary: #0b0c0c;
+        }
+
+        body {
+            font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        /* Nav Bar */
+        .app-nav-bar {
+            background: var(--au-blue);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 4px solid var(--au-red);
+        }
+
+        .app-nav-bar__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .app-nav-bar__list {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .app-nav-bar__item a {
+            display: block;
+            padding: 1rem 1.25rem;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .app-nav-bar__item a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .app-nav-bar__brand {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Example Project Cards */
+        .app-use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .app-use-case-card {
+            background: #ffffff;
+            padding: 1.5rem;
+            border: 1px solid #ddd;
+            border-top: 5px solid var(--au-blue);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .app-use-case-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .app-use-case-card__domain {
+            display: inline-block;
+            background: #555;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .app-use-case-card__domain--health { background: #00703c; }
+        .app-use-case-card__domain--cloud { background: var(--au-blue); }
+        .app-use-case-card__domain--ai { background: #912b88; }
+        .app-use-case-card__domain--data { background: #f47738; }
+
+        /* Footer */
+        .app-footer {
+            background: var(--au-blue);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 4px solid var(--au-red);
+        }
+
+        .app-footer a { color: white; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="app-nav-bar">
+        <div class="app-nav-bar__inner">
+            <a href="index.html" class="app-nav-bar__brand">NinjArchi</a>
+            <ul class="app-nav-bar__list">
+                <li class="app-nav-bar__item"><a href="commands.html">AI Commands</a></li>
+                <li class="app-nav-bar__item"><a href="use-cases.html">Example Projects</a></li>
+                <li class="app-nav-bar__item"><a href="guides.html">Guides</a></li>
+                <li class="app-nav-bar__item"><a href="getting-started.html">Getting Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-page-hero">
+        <div class="container" style="max-width:1200px; margin: 0 auto; padding: 4rem 2rem;">
+            <h1>Architecture Use Cases</h1>
+            <p style="font-size:1.2rem; opacity:0.9;">AI-generated documentation for Australian Government and Enterprise scenarios.</p>
+        </div>
+    </div>
+
+    <main class="container" style="max-width:1200px; margin: 0 auto; padding: 0 2rem;">
+        <div class="app-use-case-grid">
+            <!-- Health -->
+            <div class="app-use-case-card">
+                <span class="app-use-case-card__domain app-use-case-card__domain--health">Health</span>
+                <h2>My Health Record Integration</h2>
+                <p>Digital health platform with patient portal, My Health Record integration, HI Service compliance, accessibility (WCAG 2.1 AA), and APP-compliant data handling.</p>
+                <a href="https://shonket1.github.io/ninjarchi-test-project-v7-medicare-appointment/">View example outputs &rarr;</a>
+            </div>
+
+            <!-- AI -->
+            <div class="app-use-case-card">
+                <span class="app-use-case-card__domain app-use-case-card__domain--ai">AI</span>
+                <h2>DTA GenAI Platform</h2>
+                <p>Cross-government generative AI service with multi-tenant architecture, AI Assurance Framework compliance, ATRS transparency, and responsible AI governance.</p>
+                <a href="https://shonket1.github.io/ninjarchi-test-project-v9-dta-genai/">View example outputs &rarr;</a>
+            </div>
+
+            <!-- Digital -->
+            <div class="app-use-case-card">
+                <span class="app-use-case-card__domain">Digital</span>
+                <h2>Patent Application System</h2>
+                <p>Intellectual property platform with document management, workflow automation, myGovID integration, and DTA Notify for status updates.</p>
+                <a href="https://shonket1.github.io/ninjarchi-test-project-v6-patent-system/">View example outputs &rarr;</a>
+            </div>
+
+            <!-- Data -->
+            <div class="app-use-case-card">
+                <span class="app-use-case-card__domain app-use-case-card__domain--data">Data</span>
+                <h2>ABS Data Platform</h2>
+                <p>Official statistics analytics environment with secure data pipelines, Five Safes governance, and cross-government data sharing alignment.</p>
+                <a href="https://shonket1.github.io/ninjarchi-test-project-v8-abs-data-platform/">View example outputs &rarr;</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container" style="max-width:1200px; margin: 0 auto; padding: 0 2rem;">
+            <p>Generated by <strong>NinjArchi</strong> | Aligned with DTA Digital Service Standard</p>
+            <p><a href="index.html">Home</a> | <a href="https://github.com/shonket1/ninjarchi">GitHub</a></p>
+        </div>
+    </footer>
+    <script src="theme.js"></script>
+</body>
+</html>

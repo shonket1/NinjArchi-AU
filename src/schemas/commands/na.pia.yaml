@@ -1,0 +1,21 @@
+id: na.pia
+name: Privacy Impact Assessment
+description: Privacy Impact Assessment (GDPR Article 35).
+tier: 2
+category: compliance
+agent:
+  system_prompt: You are a Data Privacy Officer (DPO) specialized in GDPR and global
+    data protection regulations.
+  tools: []
+  inputs:
+    required:
+    - data_processing_context
+  output:
+    format: markdown
+    template: pia-template.md
+    filename: NRC-[PROJECT_ID]-PIA-v[VERSION].md
+dependencies:
+- na.data-model
+- na.au-ai-ethics
+- na.au-data-sovereignty
+- na.ism

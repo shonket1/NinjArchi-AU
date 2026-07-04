@@ -1,0 +1,29 @@
+id: na.ism
+name: Information Security Manual (ISM) Alignment
+description: Perform a deep-dive architecture audit against the ACSC Information Security Manual (ISM) and the Protective Security Policy Framework (PSPF).
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.init
+  - na.diagram
+  - na.requirements
+inputs:
+  system_classification:
+    type: string
+    description: "The targeted security classification of the system (OFFICIAL: Sensitive, PROTECTED, SECRET)"
+    required: true
+logic:
+  steps:
+    - action: parse_artifacts
+      description: "Extract security controls, CDS, and cryptography implementations."
+    - action: ism_control_mapping
+      description: "Map architecture controls directly to ISM guidelines."
+    - action: gap_analysis
+      description: "Identify gaps preventing an Authority to Operate (ATO)."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-ISM-v[VERSION].md"
+      type: markdown
+      template: "au-security-alignment-template.md"
+  state_updates: []

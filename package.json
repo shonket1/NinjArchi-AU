@@ -1,0 +1,32 @@
+{
+  "name": "ninjarchi",
+  "version": "1.3.0",
+  "description": "AI-driven Enterprise Architecture Copilot hyper-localized for Australian Government compliance (DTA, IRAP, Essential Eight, Privacy Act).",
+  "author": "NinjArchi Contributors",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate-audit": "node scripts/generate-audit-xlsx.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nickabooch/ninjarchi.git"
+  },
+  "keywords": [
+    "enterprise-architecture",
+    "australian-government",
+    "compliance",
+    "irap",
+    "essential-eight",
+    "privacy-act",
+    "dta",
+    "ai-copilot"
+  ],
+  "dependencies": {
+    "@antv/infographic": "^0.2.19"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.16.0",
+    "xlsx": "^0.18.5"
+  }
+}

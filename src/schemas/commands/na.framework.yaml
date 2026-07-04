@@ -1,0 +1,15 @@
+id: na.framework
+name: Custom Framework Synthesis
+description: Transform artifacts into a structured framework with principles and guidance.
+tier: 3
+category: research
+agent:
+  system_prompt: "You are a Chief Enterprise Architect specialized in synthesizing complex standards into usable frameworks."
+  tools: []
+  inputs:
+    required:
+      - input_artifacts
+  output:
+    format: markdown
+    template: framework-template.md
+    filename: NRC-[PROJECT_ID]-FRAMEWORK-v[VERSION].md

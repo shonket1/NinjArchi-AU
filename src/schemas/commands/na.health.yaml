@@ -1,0 +1,15 @@
+id: na.health
+name: Project Health Scan
+description: Project health scan (stale research, orphaned artifacts, drift).
+tier: 2
+category: analysis
+agent:
+  system_prompt: "You are an Architecture Governance Auditor conducting a project health check."
+  tools: []
+  inputs:
+    required:
+      - workspace_metadata
+  output:
+    format: markdown
+    template: health-template.md
+    filename: NRC-[PROJECT_ID]-HEALTH-v[VERSION].md

@@ -1,0 +1,15 @@
+id: na.analyze
+name: Comprehensive Gap Analysis
+description: Comprehensive gap analysis across all artifacts.
+tier: 2
+category: analysis
+agent:
+  system_prompt: "You are a Principal Enterprise Architect conducting a holistic workspace analysis."
+  tools: []
+  inputs:
+    required:
+      - scope
+  output:
+    format: markdown
+    template: analyze-template.md
+    filename: NRC-[PROJECT_ID]-GAP-v[VERSION].md

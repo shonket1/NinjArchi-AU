@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ninjarchi Command Specification",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the command (e.g., na.init)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the command."
+    },
+    "description": {
+      "type": "string",
+      "description": "A brief explanation of what the command does."
+    },
+    "tier": {
+      "type": "integer",
+      "description": "The execution tier of the feature within the 13-Tier 2026 Taxonomy (Tiers 0-12)."
+    },
+    "region": {
+      "type": "string",
+      "description": "The target region for compliance (e.g., au, uk, eu, global)."
+    },
+    "category": {
+      "type": "string",
+      "description": "Feature category classification."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of command IDs that this command depends on."
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": { "type": ["string", "number"] }
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": ["type"]
+      }
+    },
+    "logic": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": ["action"]
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "filename": { "type": "string" },
+              "type": { "type": "string" },
+              "template": { "type": "string" }
+            }
+          }
+        },
+        "state_updates": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "immune_system_hooks": {
+      "type": "object"
+    }
+  },
+  "required": ["id", "tier", "logic", "outputs"]
+}

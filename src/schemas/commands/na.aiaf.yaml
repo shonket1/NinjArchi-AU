@@ -1,0 +1,33 @@
+id: na.aiaf
+name: National AI Assurance Framework Assessment
+description: Evaluates AI systems against the Commonwealth National AI Assurance Framework (AIAF) for Federal Government architectures.
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.init
+  - na.diagram
+  - na.data-model
+inputs:
+  impact_scale:
+    type: string
+    description: "The scale of impact (Low, Medium, High)"
+    required: true
+  autonomy_level:
+    type: string
+    description: "Human-in-the-loop, Human-on-the-loop, Fully Autonomous"
+    required: true
+logic:
+  steps:
+    - action: assess_context
+      description: "Determine the level of automation and GenAI application."
+    - action: evaluate_cornerstones
+      description: "Evaluate against Safety, Transparency, Fairness, and Accountability."
+    - action: calculate_risk
+      description: "Calculate overall risk band (LOW / MEDIUM / HIGH)."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-AIAF-v[VERSION].md"
+      type: markdown
+      template: "aiaf-template.md"
+  state_updates: []

@@ -1,0 +1,37 @@
+id: na.diagram
+name: Architecture Diagram Generation
+description: Generate architecture diagrams using Mermaid or PlantUML C4 for visual documentation
+tier: 5
+region: global
+category: design
+inputs:
+  subject:
+    type: string
+    description: "Diagram type and subject, e.g. 'C4 context booking system', 'sequence login'"
+    required: false
+logic:
+  steps:
+    - action: read_artifacts
+      description: "Read REQ, Vendor HLD, Vendor DLD, WARD, PRIN, and AU Gov Assessments artifacts"
+    - action: read_external_docs
+      description: "Read external documents and global policies for context"
+    - action: interactive_configuration
+      description: "Ask user for diagram type (C4 Context, Container, Deployment, Sequence) and output format (Mermaid or PlantUML)"
+    - action: load_syntax_references
+      description: "Load syntax references for the selected diagram type and format"
+    - action: determine_diagram_type
+      description: "Determine whether to build Mode A (C4 Context), Mode B (C4 Container), Mode C (C4 Component), Mode D (Deployment), Mode E (Sequence), or Mode F (Data Flow)"
+    - action: generate_diagram
+      description: "Generate the diagram including strategic context, evolution stages, and compliance annotations"
+    - action: detect_version_and_filename
+      description: "Determine document ID, filename sequence, and version increment"
+    - action: populate_fields
+      description: "Populate document control fields, revision history, and metadata footer"
+    - action: output_document
+      description: "Write the diagram document to NRC-[PROJECT_ID]-DIAG-[NNN]-v[VERSION].md"
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-DIAG-[NNN]-v[VERSION].md"
+      type: "markdown"
+      template: "architecture-diagram-template.md"
+  state_updates: []

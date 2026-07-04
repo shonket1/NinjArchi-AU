@@ -1,0 +1,29 @@
+id: na.adr
+name: Architecture Decision Record (ADR)
+description: Formalizes major architectural choices using the standard ADR format.
+tier: 10
+region: global
+category: Delivery
+dependencies:
+  - na.requirements
+  - na.research
+inputs:
+  decision_title:
+    type: string
+    description: "Short title of the architectural decision."
+    required: true
+  decision_context:
+    type: string
+    description: "Brief context of why a decision is needed."
+    required: true
+logic:
+  steps:
+    - action: evaluate_options
+      description: "Analyze the context against the research artifact to outline the considered options."
+    - action: record_decision
+      description: "Formally document the chosen option, its consequences, and its status."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-ADR-[DECISION_TITLE]-v[VERSION].md"
+      type: markdown
+      template: "adr-template.md"

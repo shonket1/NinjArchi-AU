@@ -1,0 +1,16 @@
+id: na.evaluate
+name: Vendor Evaluation Matrix
+description: Vendor scoring and evaluation matrix generation.
+tier: 3
+category: procurement
+agent:
+  system_prompt: "You are a Procurement Specialist tasked with objectively evaluating vendors."
+  tools: []
+  inputs:
+    required:
+      - vendors
+      - criteria
+  output:
+    format: markdown
+    template: evaluate-template.md
+    filename: NRC-[PROJECT_ID]-EVAL-v[VERSION].md

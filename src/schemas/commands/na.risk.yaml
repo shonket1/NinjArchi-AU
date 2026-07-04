@@ -1,0 +1,37 @@
+id: na.risk
+name: Risk Register Generation
+description: Create a comprehensive risk register aligned with AS/NZS ISO 31000:2018 guidelines and the Commonwealth Risk Management Policy
+tier: 1
+region: uk
+category: governance
+dependencies:
+  - na.stakeholders
+inputs:
+  project_id:
+    type: string
+    description: "Project ID or category, e.g. '001', 'procurement risks'"
+    required: false
+logic:
+  steps:
+    - action: read_artifacts
+      description: "Read mandatory STKE artifact, and optional PRIN, SBC, DPIA artifacts"
+    - action: read_external_docs
+      description: "Read external global policies and project specific external documents"
+    - action: check_stakeholder_analysis
+      description: "Ensure stakeholder analysis exists to assign risk owners"
+    - action: identify_risks
+      description: "Identify risks across STRATEGIC, OPERATIONAL, FINANCIAL, COMPLIANCE, REPUTATIONAL, TECHNOLOGY categories"
+    - action: create_risk_profile
+      description: "Generate detailed risk profile including Inherent, Residual risk, and 4Ts Response (Tolerate, Treat, Transfer, Terminate)"
+    - action: generate_register
+      description: "Generate comprehensive risk register using risk-register-template.md"
+    - action: escalate_risks
+      description: "Flag critical risks or risks exceeding appetite for escalation"
+    - action: summarize
+      description: "Provide summary of the risk register and top risks"
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-RISK-v[VERSION].md"
+      type: "markdown"
+      template: "risk-register-template.md"
+  state_updates: []

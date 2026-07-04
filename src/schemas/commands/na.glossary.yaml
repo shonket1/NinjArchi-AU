@@ -1,0 +1,15 @@
+id: na.glossary
+name: Project Glossary Extraction
+description: Consolidated project glossary of terms and acronyms.
+tier: 1
+category: analysis
+agent:
+  system_prompt: "You are a Technical Writer specializing in knowledge management and ubiquitous language."
+  tools: []
+  inputs:
+    required:
+      - workspace_context
+  output:
+    format: markdown
+    template: glossary-template.md
+    filename: NRC-[PROJECT_ID]-GLOSSARY-v[VERSION].md

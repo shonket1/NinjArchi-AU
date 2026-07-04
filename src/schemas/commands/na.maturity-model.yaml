@@ -1,0 +1,15 @@
+id: na.maturity-model
+name: Capability Maturity Model
+description: Capability maturity model with assessment criteria.
+tier: 2
+category: analysis
+agent:
+  system_prompt: "You are a Strategic Transformation Consultant defining maturity models."
+  tools: []
+  inputs:
+    required:
+      - domain
+  output:
+    format: markdown
+    template: maturity-model-template.md
+    filename: NRC-[PROJECT_ID]-CMMI-v[VERSION].md

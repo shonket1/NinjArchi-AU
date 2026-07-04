@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="au-template">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){var t=localStorage.getItem('ninjarchi-theme');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='light')document.documentElement.classList.add('light-mode');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark-mode')})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="NinjArchi Command Guides - Step-by-step usage guides for enterprise architecture governance commands following Australian Government standards.">
+    <title>Command Guides - NinjArchi</title>
+    <meta name="keywords" content="NinjArchi guides, architecture governance guides, command usage, workflow steps, Australian government architecture, DTA, Essential Eight">
+    <meta name="author" content="NinjArchi">
+    <meta property="og:title" content="Command Guides - NinjArchi">
+    <meta property="og:description" content="Step-by-step usage guides for NinjArchi enterprise architecture governance commands, aligned with Australian Government standards.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ninjarchi.org/guides.html">
+    <meta property="og:site_name" content="NinjArchi">
+    <meta property="og:image" content="https://ninjarchi.org/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Command Guides - NinjArchi">
+    <meta name="twitter:description" content="Step-by-step usage guides for NinjArchi enterprise architecture governance commands, aligned with Australian Government standards.">
+    <meta name="twitter:image" content="https://ninjarchi.org/og-image.png">
+    <link rel="canonical" href="https://ninjarchi.org/guides.html">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="heroes.css">
+
+    <style>
+        :root {
+            --au-blue: #002b7f;
+            --au-red: #ce1126;
+            --au-text: #0b0c0c;
+            --au-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            color: var(--au-text);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .au-header {
+            background: var(--au-blue);
+            color: white;
+            padding: 1rem 0;
+            border-bottom: 4px solid var(--au-red);
+        }
+
+        .au-header__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .au-header__brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .au-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .govuk-heading-l { font-size: 2.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+        .govuk-heading-m { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+        .govuk-heading-s { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+        .govuk-body { font-size: 1.125rem; margin-bottom: 1rem; }
+        .govuk-link { color: var(--au-blue); text-decoration: underline; }
+        
+        .app-nav-bar { background: #000; color: #fff; padding: 0.5rem 0; }
+        .app-nav-bar__list { display: flex; list-style: none; padding: 0; margin: 0; gap: 1rem; }
+        .app-nav-bar__item a { color: #fff; text-decoration: none; font-weight: 700; }
+
+        /* Status Tags */
+        .app-status-tag {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2px;
+            margin-left: 0.5rem;
+        }
+
+        .app-status-live { background: #00703c; color: white; }
+        .app-status-beta { background: #1d70b8; color: white; }
+        .app-status-alpha { background: #f47738; color: white; }
+        .app-status-experimental { background: #912b88; color: white; }
+
+        /* Guide Categories */
+        .app-guide-category {
+            margin-bottom: 1rem;
+            border: 1px solid #b1b4b6;
+        }
+
+        .app-guide-category__heading {
+            cursor: pointer;
+            user-select: none;
+            padding: 0.75rem 1rem;
+            background: #f3f2f1;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .app-guide-category__heading:hover { background: #e8e6e3; }
+
+        .app-guide-category__toggle {
+            font-size: 0.75rem;
+            transition: transform 0.2s;
+            display: inline-block;
+            width: 1rem;
+            text-align: center;
+        }
+
+        .app-guide-category__toggle--collapsed { transform: rotate(-90deg); }
+
+        .app-guide-category__count {
+            font-weight: 400;
+            color: #505a5f;
+            font-size: 0.875rem;
+            margin-left: auto;
+        }
+
+        .app-guide-category__body { padding: 0; }
+        .app-guide-category__body--collapsed { display: none; }
+
+        .app-guide-list { list-style: none; padding: 0; margin: 0; }
+
+        .app-guide-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-top: 1px solid #f3f2f1;
+        }
+
+        .app-guide-item:hover { background: #f8f8f8; }
+        .app-guide-item a { font-weight: 700; }
+
+        .app-guide-desc { color: #505a5f; font-size: 0.9rem; }
+
+        .app-footer {
+            background: var(--au-blue);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 4px solid var(--au-red);
+        }
+    </style>
+</head>
+<body>
+    <header class="au-header">
+        <div class="au-header__container">
+            <a href="index.html" class="au-header__brand">NinjArchi</a>
+            <nav class="app-nav-bar">
+                <ul class="app-nav-bar__list">
+                    <li class="app-nav-bar__item"><a href="commands.html">AI Commands</a></li>
+                    <li class="app-nav-bar__item"><a href="use-cases.html">Example Projects</a></li>
+                    <li class="app-nav-bar__item"><a href="guides.html">Guides</a></li>
+                    <li class="app-nav-bar__item"><a href="roles.html">Roles</a></li>
+                    <li class="app-nav-bar__item"><a href="getting-started.html">Getting Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="au-container">
+        <h1 class="govuk-heading-l">Command Guides</h1>
+        <p class="govuk-body">Step-by-step usage guides for NinjArchi commands, aligned with Australian Government and Enterprise standards.</p>
+
+        <div class="app-status-legend govuk-body" style="margin-bottom: 2rem;">
+            <span class="app-status-tag app-status-live">LIVE</span> Production-ready
+            <span class="app-status-tag app-status-beta">BETA</span> Feature-complete
+            <span class="app-status-tag app-status-alpha">ALPHA</span> Early access
+            <span class="app-status-tag app-status-experimental">EXP</span> Experimental
+        </div>
+
+        <!-- Getting Started -->
+        <div class="app-guide-category">
+            <h2 class="govuk-heading-s app-guide-category__heading" onclick="toggleCategory(this)">
+                <span class="app-guide-category__toggle">&#9662;</span> Getting Started
+            </h2>
+            <div class="app-guide-category__body">
+                <ul class="app-guide-list">
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=start" class="govuk-link">Getting Started</a>
+                        <span class="app-status-tag app-status-beta">BETA</span>
+                        <span class="app-guide-desc">Onboarding with /ninjarchi.start and /ninjarchi.init</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=customize" class="govuk-link">Template Customization</a>
+                        <span class="app-status-tag app-status-live">LIVE</span>
+                        <span class="app-guide-desc">Customize templates for your organisation</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Discovery -->
+        <div class="app-guide-category">
+            <h2 class="govuk-heading-s app-guide-category__heading" onclick="toggleCategory(this)">
+                <span class="app-guide-category__toggle">&#9662;</span> Discovery
+            </h2>
+            <div class="app-guide-category__body">
+                <ul class="app-guide-list">
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=requirements" class="govuk-link">Requirements Guide</a>
+                        <span class="app-status-tag app-status-live">LIVE</span>
+                        <span class="app-guide-desc">Requirements specification with BR/FR/NFR traceability</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=stakeholders" class="govuk-link">Stakeholder Analysis</a>
+                        <span class="app-status-tag app-status-live">LIVE</span>
+                        <span class="app-guide-desc">Stakeholder identification and mapping for APS roles</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=research" class="govuk-link">Technology Research</a>
+                        <span class="app-status-tag app-status-beta">BETA</span>
+                        <span class="app-guide-desc">Technology and vendor research via web search</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Compliance (AU Specific) -->
+        <div class="app-guide-category">
+            <h2 class="govuk-heading-s app-guide-category__heading" onclick="toggleCategory(this)">
+                <span class="app-guide-category__toggle">&#9662;</span> Australian Compliance
+            </h2>
+            <div class="app-guide-category__body">
+                <ul class="app-guide-list">
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=aus-secure-by-design" class="govuk-link">Secure by Design (AU)</a>
+                        <span class="app-status-tag app-status-beta">BETA</span>
+                        <span class="app-guide-desc">ACSC Essential Eight and ISM compliance baseline</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=aus-conformance" class="govuk-link">DTA Service Assessment</a>
+                        <span class="app-status-tag app-status-beta">BETA</span>
+                        <span class="app-guide-desc">Preparing evidence for DTA Gateway Reviews</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=au-privacy" class="govuk-link">Privacy Impact Assessment</a>
+                        <span class="app-status-tag app-status-live">LIVE</span>
+                        <span class="app-guide-desc">Privacy Act 1988 and Australian Privacy Principles (APPs)</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=aus-ai-playbook" class="govuk-link">AI Assurance Framework</a>
+                        <span class="app-status-tag app-status-alpha">ALPHA</span>
+                        <span class="app-guide-desc">Responsible use of AI in government assessment</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Architecture -->
+        <div class="app-guide-category">
+            <h2 class="govuk-heading-s app-guide-category__heading" onclick="toggleCategory(this)">
+                <span class="app-guide-category__toggle">&#9662;</span> Architecture
+            </h2>
+            <div class="app-guide-category__body">
+                <ul class="app-guide-list">
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=diagram" class="govuk-link">Architecture Diagrams</a>
+                        <span class="app-status-tag app-status-live">LIVE</span>
+                        <span class="app-guide-desc">C4 Model architecture visualization with Mermaid</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=data-model" class="govuk-link">Data Model Guide</a>
+                        <span class="app-status-tag app-status-live">LIVE</span>
+                        <span class="app-guide-desc">Logical and physical data modelling for AU context</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=adr" class="govuk-link">Architecture Decisions (ADR)</a>
+                        <span class="app-status-tag app-status-beta">BETA</span>
+                        <span class="app-guide-desc">Capturing architectural decisions with MADR v4.0</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Procurement -->
+        <div class="app-guide-category">
+            <h2 class="govuk-heading-s app-guide-category__heading" onclick="toggleCategory(this)">
+                <span class="app-guide-category__toggle">&#9662;</span> Procurement
+            </h2>
+            <div class="app-guide-category__body">
+                <ul class="app-guide-list">
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=procurement" class="govuk-link">Procurement Guide</a>
+                        <span class="app-status-tag app-status-beta">BETA</span>
+                        <span class="app-guide-desc">BuyICT and Commonwealth Procurement Rules (CPRs)</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=aus-digital-marketplace" class="govuk-link">Digital Marketplace</a>
+                        <span class="app-status-tag app-status-beta">BETA</span>
+                        <span class="app-guide-desc">Searching and evaluating BuyICT Cloud Marketplace offerings</span>
+                    </li>
+                    <li class="app-guide-item">
+                        <a href="guide-viewer.html?guide=evaluate" class="govuk-link">Vendor Evaluation</a>
+                        <span class="app-status-tag app-status-live">LIVE</span>
+                        <span class="app-guide-desc">Scoring vendors against AU government requirements</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="app-footer">
+        <div class="au-container">
+            <p>&copy; 2026 NinjArchi Toolkit. Built for Australian Government and Enterprise architects.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleCategory(heading) {
+            var body = heading.nextElementSibling;
+            var toggle = heading.querySelector('.app-guide-category__toggle');
+            body.classList.toggle('app-guide-category__body--collapsed');
+            toggle.classList.toggle('app-guide-category__toggle--collapsed');
+        }
+    </script>
+</body>
+</html>

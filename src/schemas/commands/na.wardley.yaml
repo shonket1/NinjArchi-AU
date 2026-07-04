@@ -1,0 +1,15 @@
+id: na.wardley
+name: Wardley Map
+description: Wardley Map generation with strategic analysis.
+tier: 1
+category: strategy
+agent:
+  system_prompt: "You are a Strategic Architect specializing in Wardley Mapping and value chain analysis."
+  tools: []
+  inputs:
+    required:
+      - value_chain
+  output:
+    format: markdown
+    template: wardley-template.md
+    filename: NRC-[PROJECT_ID]-WARD-v[VERSION].md

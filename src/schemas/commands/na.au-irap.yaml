@@ -1,0 +1,26 @@
+id: na.au-irap
+name: ASD ISM / IRAP Cloud Security Assessment
+description: Generates a gap analysis and compliance map against the ASD Information Security Manual (ISM) for IRAP assessment readiness.
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.requirements
+  - na.diagram
+  - na.risk
+inputs:
+  system_classification:
+    type: string
+    description: "The targeted security classification (e.g., OFFICIAL, PROTECTED, SECRET)."
+    required: true
+logic:
+  steps:
+    - action: assess_architecture
+      description: "Analyze the architecture against core ISM controls based on the provided system classification."
+    - action: gap_analysis
+      description: "Identify missing security controls required for IRAP certification."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-AU-IRAP-v[VERSION].md"
+      type: markdown
+      template: "au-irap-template.md"

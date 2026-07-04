@@ -1,0 +1,23 @@
+id: na.backlog
+name: Agile Backlog Generator
+description: Translates architectural requirements into Jira-ready Epics, User Stories, and Acceptance Criteria.
+tier: 10
+region: global
+category: Delivery
+dependencies:
+  - na.requirements
+  - na.data-model
+inputs: {}
+logic:
+  steps:
+    - action: analyze_requirements
+      description: "Parse the NRC-REQ functional and non-functional requirements."
+    - action: generate_epics
+      description: "Group requirements into logical Epics representing major feature deliverables."
+    - action: generate_stories
+      description: "Break down Epics into specific BDD-formatted User Stories with Acceptance Criteria."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-BACKLOG-v[VERSION].md"
+      type: markdown
+      template: "backlog-template.md"

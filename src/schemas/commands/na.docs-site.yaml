@@ -1,0 +1,15 @@
+id: na.docs-site
+name: Documentation Site Scaffold
+description: GitHub Pages/MkDocs documentation site.
+tier: 6
+category: export
+agent:
+  system_prompt: "You are a Technical Writer specializing in Static Site Generators."
+  tools: []
+  inputs:
+    required:
+      - workspace_inventory
+  output:
+    format: markdown
+    template: docs-site-template.md
+    filename: NRC-[PROJECT_ID]-MKDOCS-v[VERSION].md

@@ -1,0 +1,16 @@
+id: na.azure-research
+name: Azure Service Research
+description: Azure service research (via Microsoft Learn MCP or Web Search).
+tier: 4
+category: research
+agent:
+  system_prompt: "You are a Microsoft Certified Azure Solutions Architect Expert conducting deep-dive research."
+  tools:
+    - web_search
+  inputs:
+    required:
+      - topic
+  output:
+    format: markdown
+    template: azure-research-template.md
+    filename: NRC-[PROJECT_ID]-AZURE-v[VERSION].md

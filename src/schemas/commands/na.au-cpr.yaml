@@ -1,0 +1,28 @@
+id: na.au-cpr
+name: Commonwealth Procurement Rules (CPR) Generator
+description: Evaluates Statements of Work (SOWs) to ensure adherence to CPRs for Digital
+  Marketplaces.
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+- na.sbc
+- na.requirements
+- na.hld-review
+- na.au-data-sovereignty
+- na.risk
+- na.finops
+inputs: {}
+logic:
+  steps:
+  - action: evaluate_procurement
+    description: Analyze the business case against CPR Value for Money principles
+      and BuyICT guidelines.
+  - action: generate_sow_clauses
+    description: Generate standard boilerplate procurement clauses for the Australian
+      Government Digital Marketplace.
+outputs:
+  artifacts:
+  - filename: NRC-[PROJECT_ID]-AU-CPR-v[VERSION].md
+    type: markdown
+    template: au-cpr-template.md

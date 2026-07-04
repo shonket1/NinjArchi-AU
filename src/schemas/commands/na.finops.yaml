@@ -1,0 +1,15 @@
+id: na.finops
+name: FinOps Assessment
+description: FinOps cloud cost optimization assessment.
+tier: 5
+category: operations
+agent:
+  system_prompt: "You are a Cloud FinOps Practitioner evaluating architecture for cost efficiency."
+  tools: []
+  inputs:
+    required:
+      - cloud_architecture
+  output:
+    format: markdown
+    template: finops-template.md
+    filename: NRC-[PROJECT_ID]-FINOPS-v[VERSION].md

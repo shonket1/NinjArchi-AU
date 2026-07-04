@@ -1,0 +1,29 @@
+id: na.au-nsw-ai
+name: NSW Government AI Assurance Assessment
+description: Evaluates AI systems against the NSW AI Ethics Policy and 5 Mandatory Principles to ensure safe and accountable deployment.
+tier: 10
+region: au-nsw
+category: AU Gov Compliance
+dependencies:
+  - na.requirements
+  - na.data-model
+inputs:
+  system_funding:
+    type: string
+    description: "Is the project funded by the Digital Restart Fund (DRF) or >$5M? (Yes/No)"
+    required: true
+logic:
+  steps:
+    - action: determine_risk_profile
+      description: "Assess if the AI is Operational (generates real-time action) or Non-Operational (historical insights)."
+    - action: assess_ethics_principles
+      description: "Evaluate the architecture against the 5 Mandatory Principles: Community Benefit, Fairness, Privacy/Security, Transparency, Accountability."
+    - action: determine_governance_level
+      description: "Map the data handling controls from No Control up to Very High Control, and assess 'Safe Person' requirements."
+    - action: calculate_review_threshold
+      description: "Based on risk severity and funding inputs, determine if mandatory review by the NSW AI Review Committee is required."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-NSW-AI-ASSURANCE-v[VERSION].md"
+      type: markdown
+      template: "au-nsw-ai-template.md"

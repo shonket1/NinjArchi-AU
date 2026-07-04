@@ -1,0 +1,29 @@
+id: na.au-nsw-ai-detailed
+name: NSW Government AIAF Detailed Assessment (Excel Logic)
+description: A comprehensive assessment mimicking the logic of the official NSW AIAF Assessment Tool_1.xlsx. Calculates P-counts, generates Risk Registers, and formats the formal Audit Record.
+tier: 10
+region: au-nsw
+category: AU Gov Compliance
+dependencies:
+  - na.requirements
+  - na.data-model
+inputs:
+  system_funding:
+    type: string
+    description: "Is the project funded by the Digital Restart Fund (DRF) or >$5M? (Yes/No)"
+    required: true
+logic:
+  steps:
+    - action: calculate_inherent_risk
+      description: "Assess the 16 core questions mapping to Fairness, Privacy, Transparency, Accountability, Reliability, and Wellbeing to generate a Phase Score."
+    - action: calculate_p_count
+      description: "Evaluate system design parameters (e.g., GenAI usage, integration scope, autonomy level) to calculate the Intrinsic (I) and P-count totals."
+    - action: determine_risk_band
+      description: "Aggregate the scores to classify the system strictly as LOW, MEDIUM, HIGH, or CRITICAL. Determine if AI Review Committee (AIRC) escalation is triggered."
+    - action: generate_risk_register
+      description: "Map identified gaps to the backend Treatment database (e.g., C01, C129) and generate a Deep Dive Risk Register with Likelihood (1-5) and Consequence (1-4)."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-NSW-AIAF-DETAILED-v[VERSION].md"
+      type: markdown
+      template: "au-nsw-ai-detailed-template.md"

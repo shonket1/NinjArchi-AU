@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninjarchi Assistive UI</title>
+    <link rel="icon" href="data:,">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: rgba(22, 27, 34, 0.6);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent: #58a6ff;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-image: radial-gradient(circle at top right, rgba(88, 166, 255, 0.1), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(137, 87, 229, 0.1), transparent 40%);
+        }
+
+        /* Glassmorphism Sidebar */
+        .sidebar {
+            width: 380px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 24px 24px 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #58a6ff, #8957e5);
+            border-radius: 6px;
+        }
+
+        /* Workspace Selector */
+        .workspace-selector {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.2);
+        }
+
+        .workspace-selector label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .folder-input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px dashed var(--text-muted);
+            border-radius: 6px;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .folder-input:focus {
+            border-color: var(--accent);
+        }
+
+        .sidebar-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        /* Phase Navigation */
+        .phase-group { margin-bottom: 8px; }
+
+        .phase-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 6px;
+            user-select: none;
+            transition: background 0.15s;
+        }
+        .phase-title:hover { background: rgba(255,255,255,0.05); }
+        .phase-title .arrow {
+            font-size: 10px;
+            transition: transform 0.2s;
+            color: var(--text-muted);
+        }
+        .phase-title.open .arrow { transform: rotate(90deg); }
+
+        .phase-items {
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            padding-left: 10px;
+            border-left: 1px solid var(--border-color);
+            margin-left: 10px;
+            margin-top: 4px;
+        }
+        .phase-items.open { display: flex; }
+
+        .phase-item {
+            padding: 7px 12px;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s;
+        }
+        .phase-item:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+        .phase-item.active {
+            background: rgba(88, 166, 255, 0.12);
+            border-color: rgba(88, 166, 255, 0.3);
+            color: #fff;
+        }
+
+        /* Custom Tooltip */
+        .tooltip-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .tooltip-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(88,166,255,0.15);
+            color: var(--accent);
+            font-size: 9px;
+            font-weight: 700;
+            cursor: help;
+            border: 1px solid rgba(88,166,255,0.3);
+            flex-shrink: 0;
+        }
+        .tooltip-bubble {
+            display: none;
+            position: absolute;
+            bottom: calc(100% + 6px);
+            right: 0;
+            background: #1c2128;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 11px;
+            color: var(--text-main);
+            width: 200px;
+            line-height: 1.5;
+            z-index: 50;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+        }
+        .tooltip-wrapper:hover .tooltip-bubble { display: block; }
+
+        /* File Upload Zone */
+        .context-section {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.2);
+        }
+        .context-section label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .drop-zone {
+            border: 1px dashed rgba(88,166,255,0.4);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(88,166,255,0.03);
+            position: relative;
+        }
+        .drop-zone:hover, .drop-zone.drag-over {
+            border-color: var(--accent);
+            background: rgba(88,166,255,0.08);
+        }
+        .drop-zone input[type=file] {
+            position: absolute; inset: 0;
+            opacity: 0; cursor: pointer; width: 100%; height: 100%;
+        }
+        .drop-zone-text { font-size: 12px; color: var(--text-muted); pointer-events: none; }
+        .drop-zone-text span { color: var(--accent); font-weight: 600; }
+        .file-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .file-chip {
+            background: rgba(88,166,255,0.12);
+            border: 1px solid rgba(88,166,255,0.25);
+            border-radius: 20px;
+            padding: 3px 10px 3px 8px;
+            font-size: 11px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .file-chip .remove-chip {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1;
+        }
+        .file-chip .remove-chip:hover { color: #f85149; }
+        .folder-input {
+            width: 100%;
+            padding: 8px 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .folder-input:focus { border-color: var(--accent); }
+
+        /* Dynamic Inputs Area */
+        .dynamic-inputs {
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid var(--border-color);
+            padding: 24px;
+            min-height: 250px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .tooltip-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 10px;
+            cursor: help;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .input-group select, .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #58a6ff, #3b71ca);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 8px;
+        }
+        
+        .generate-btn:disabled {
+            background: #333;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .generate-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(88, 166, 255, 0.3);
+        }
+
+        /* Main Content Area */
+        .main-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            overflow-y: auto;
+            align-items: center;
+        }
+        
+        .rendered-doc {
+            max-width: 900px;
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            line-height: 1.6;
+        }
+        
+        .rendered-doc h1 { margin-top: 0; color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;}
+        .rendered-doc h2 { color: #58a6ff; margin-top: 24px;}
+        .rendered-doc pre { background: rgba(0,0,0,0.3); padding: 16px; border-radius: 8px; overflow-x: auto; color: #a5d6ff; }
+        .rendered-doc code { font-family: monospace; }
+        .rendered-doc table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .rendered-doc th, .rendered-doc td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border-color); }
+        .rendered-doc th { color: var(--text-muted); }
+
+        /* Phase Overview Cards */
+        .overview-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+        .overview-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+        .phase-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; width: 100%; max-width: 1100px; }
+        .phase-card { background: #161b22; border-radius: 12px; padding: 22px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: 1.5px solid var(--card-color, #58a6ff); }
+        .phase-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.4); }
+        .pc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+        .pc-icon { font-size: 22px; }
+        .pc-phase { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--card-color); }
+        .pc-title { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 14px; }
+        .pc-items { display: flex; flex-direction: column; gap: 6px; }
+        .pc-item { background: rgba(0,0,0,0.3); border-radius: 6px; padding: 8px 12px; font-size: 12px; color: var(--text-main); display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.04); }
+        .pc-item-icon { font-size: 14px; flex-shrink: 0; }
+        .back-btn { background: none; border: 1px solid var(--border-color); color: var(--text-muted); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; margin-bottom: 16px; transition: all 0.15s; }
+        .back-btn:hover { border-color: var(--accent); color: #fff; }
+
+        /* Chat Panel */
+        .chat-toggle-btn { position: fixed; bottom: 24px; right: 24px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #8957e5, #58a6ff); border: none; color: #fff; font-size: 22px; cursor: pointer; box-shadow: 0 4px 20px rgba(137,87,229,0.4); z-index: 200; transition: transform 0.2s; display: flex; align-items: center; justify-content: center; }
+        .chat-toggle-btn:hover { transform: scale(1.1); }
+        .chat-overlay { display: none; position: fixed; bottom: 90px; right: 24px; width: 380px; height: 520px; background: #161b22; border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); z-index: 200; flex-direction: column; overflow: hidden; }
+        .chat-overlay.open { display: flex; }
+        .chat-head { padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .chat-head-title { font-weight: 600; color: #fff; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .chat-head-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #58a6ff, #8957e5); }
+        .chat-close { background: none; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
+        .chat-close:hover { color: #fff; }
+        .chat-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .chat-msg { display: flex; gap: 10px; align-items: flex-start; }
+        .chat-msg.user { flex-direction: row-reverse; }
+        .chat-avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+        .chat-msg.bot .chat-avatar { background: linear-gradient(135deg, #58a6ff, #8957e5); color: #fff; }
+        .chat-msg.user .chat-avatar { background: #21262d; color: var(--text-main); }
+        .chat-bubble { background: #21262d; border-radius: 12px; padding: 10px 14px; font-size: 13px; line-height: 1.6; max-width: 260px; }
+        .chat-msg.user .chat-bubble { background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.2); }
+        .chat-input-row { padding: 12px 16px; border-top: 1px solid var(--border-color); display: flex; gap: 8px; align-items: flex-end; }
+        .chat-input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; padding: 10px 12px; font-size: 13px; font-family: inherit; outline: none; resize: none; max-height: 100px; }
+        .chat-input:focus { border-color: #8957e5; }
+        .chat-send-btn { width: 36px; height: 36px; background: linear-gradient(135deg, #8957e5, #58a6ff); border: none; border-radius: 8px; color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .chat-send-btn:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-icon"></div>
+                Ninjarchi UI
+            </div>
+        </div>
+
+        <div class="context-section">
+            <label>Project Context</label>
+            <input type="text" id="context_folder" class="folder-input" placeholder="projects/001-test-project/" value="projects/001-test-project/">
+            <div class="drop-zone" id="drop-zone">
+                <input type="file" id="file-upload" multiple
+                    accept=".md,.txt,.pdf,.docx,.xlsx,.pptx,.csv"
+                    onchange="handleFiles(this.files)">
+                <div class="drop-zone-text">
+                    📎 <span>Upload context files</span><br>
+                    <span style="font-weight:400; color:var(--text-muted)">Docs, PDFs, Excel, PPT, CSV</span>
+                </div>
+            </div>
+            <div class="file-chips" id="file-chips"></div>
+        </div>
+
+        <div class="sidebar-scroll" id="sidebar-content">
+            <div style="text-align:center; color: var(--text-muted); margin-top: 20px;">Loading schemas...</div>
+        </div>
+
+        <div class="dynamic-inputs" id="dynamic-form-area">
+            <p style="color:var(--text-muted); font-size:13px; text-align:center;">Select a command to configure parameters.</p>
+        </div>
+    </div>
+
+    <div class="main-panel" id="main-panel-content">
+        <h2 style="color:var(--text-muted); font-weight:400; text-align:center; margin-top:20vh;">
+            Select a command on the left and click Generate to see the Output.
+        </h2>
+    </div>
+
+    <!-- Perplexity-style Chat Panel -->
+    <button class="chat-toggle-btn" id="chat-toggle" onclick="toggleChat()">💬</button>
+    <div class="chat-overlay" id="chat-overlay">
+        <div class="chat-head">
+            <div class="chat-head-title"><span class="chat-head-dot"></span>Ask Ninjarchi</div>
+            <button class="chat-close" onclick="toggleChat()">✕</button>
+        </div>
+        <div class="chat-msgs" id="chat-msgs">
+            <div class="chat-msg bot">
+                <span class="chat-avatar">N</span>
+                <div class="chat-bubble">Hi! I can help with your architecture project — ask me about commands, compliance frameworks, or your uploaded documents.</div>
+            </div>
+        </div>
+        <div class="chat-input-row">
+            <textarea class="chat-input" id="chat-input" placeholder="Ask anything about your project..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+            <button class="chat-send-btn" onclick="sendChat()">→</button>
+        </div>
+    </div>
+
+    <script>
+        let schemas = [];
+        let activeCommandId = null;
+        let uploadedFiles = {}; // name -> File object
+        let lastMarkdown = ''; // stores last generated output
+
+        function downloadMarkdown() {
+            if (!lastMarkdown) return;
+            const blob = new Blob([lastMarkdown], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = (activeCommandId || 'output') + '.md';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyMarkdown() {
+            if (!lastMarkdown) return;
+            navigator.clipboard.writeText(lastMarkdown).then(() => {
+                const btn = event.target;
+                const orig = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => btn.textContent = orig, 1500);
+            });
+        }
+
+        // Fetch schemas on load
+        fetch('/api/schemas')
+            .then(res => res.json())
+            .then(data => { schemas = data; renderSidebar(); renderOverview(); })
+            .catch(() => {
+                document.getElementById('sidebar-content').innerHTML =
+                    '<p style="color:#f85149;padding:12px;">Failed to load schemas. Is the server running?</p>';
+            });
+
+        // ── Drag & Drop helpers ──────────────────────────────
+        const dz = document.getElementById('drop-zone');
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+        dz.addEventListener('drop', e => {
+            e.preventDefault(); dz.classList.remove('drag-over');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(f => { uploadedFiles[f.name] = f; });
+            renderChips();
+        }
+
+        function removeFile(name) {
+            delete uploadedFiles[name];
+            renderChips();
+        }
+
+        function renderChips() {
+            const icons = { pdf:'📄', docx:'📝', xlsx:'📊', pptx:'📑', csv:'📋', md:'📋', txt:'📄' };
+            const chips = document.getElementById('file-chips');
+            chips.innerHTML = Object.keys(uploadedFiles).map(name => {
+                const ext = name.split('.').pop().toLowerCase();
+                const icon = icons[ext] || '📎';
+                return `<div class="file-chip">${icon} ${name} <span class="remove-chip" onclick="removeFile('${name}')">×</span></div>`;
+            }).join('');
+        }
+
+        // ── Sidebar rendering ────────────────────────────────
+        function renderSidebar() {
+            const container = document.getElementById('sidebar-content');
+            const categoryOrder = ['Foundation', 'Design', 'Compliance', 'Delivery'];
+            const groups = {};
+            schemas.forEach(s => {
+                const cat = s.category || 'Other';
+                if (!groups[cat]) groups[cat] = [];
+                groups[cat].push(s);
+            });
+
+            // Sort by defined order, then alphabetically for 'Other'
+            const sorted = [
+                ...categoryOrder.filter(c => groups[c]),
+                ...Object.keys(groups).filter(c => !categoryOrder.includes(c))
+            ];
+
+            let html = '';
+            sorted.forEach((category, i) => {
+                const cmds = groups[category];
+                const isOpen = i === 0; // open first by default
+                html += `
+                <div class="phase-group">
+                    <div class="phase-title ${isOpen ? 'open' : ''}" onclick="togglePhase(this)">
+                        <span>${category}</span>
+                        <span class="arrow">▶</span>
+                    </div>
+                    <div class="phase-items ${isOpen ? 'open' : ''}">`;
+                cmds.forEach(cmd => {
+                    html += `<div class="phase-item" id="nav-${cmd.id}" onclick="selectCommand('${cmd.id}')">${cmd.name}</div>`;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function togglePhase(titleEl) {
+            titleEl.classList.toggle('open');
+            titleEl.nextElementSibling.classList.toggle('open');
+        }
+
+        // ── Command selection ────────────────────────────────
+        function selectCommand(id) {
+            document.querySelectorAll('.phase-item').forEach(el => el.classList.remove('active'));
+            const navEl = document.getElementById(`nav-${id}`);
+            if (navEl) navEl.classList.add('active');
+            activeCommandId = id;
+
+            const schema = schemas.find(s => s.id === id);
+            const formContainer = document.getElementById('dynamic-form-area');
+
+            let formHtml = `
+                <p style="font-size:13px;color:#fff;font-weight:600;margin-top:0;margin-bottom:4px;">${schema.name}</p>
+                <p style="font-size:11px;color:var(--text-muted);margin-top:0;margin-bottom:16px;">${schema.description || ''}</p>`;
+
+            if (schema.inputs && Object.keys(schema.inputs).length > 0) {
+                for (const [key, details] of Object.entries(schema.inputs)) {
+                    const desc = details.description || '';
+                    const required = details.required ? '<span style="color:#f85149">*</span>' : '';
+                    formHtml += `
+                        <div class="input-group">
+                            <div class="input-label-container">
+                                <label>${key.replace(/_/g,' ')} ${required}</label>
+                                <span class="tooltip-wrapper">
+                                    <span class="tooltip-icon">?</span>
+                                    <span class="tooltip-bubble">${desc}</span>
+                                </span>
+                            </div>
+                            <input type="text" id="input-${key}" placeholder="e.g. ${desc}" />
+                        </div>`;
+                }
+            } else {
+                formHtml += `<p style="color:var(--text-muted);font-size:12px;margin-bottom:16px;">No specific parameters required. The AI will analyse your context documents automatically.</p>`;
+            }
+
+            formHtml += `<button class="generate-btn" id="generate-btn" onclick="generateOutput()">Generate Artifact ✨</button>`;
+            formContainer.innerHTML = formHtml;
+        }
+
+        // ── Generate output ──────────────────────────────────
+        async function generateOutput() {
+            if (!activeCommandId) return;
+            const btn = document.getElementById('generate-btn');
+            btn.disabled = true;
+            btn.innerText = 'Generating — this may take a minute...';
+
+            const panel = document.getElementById('main-panel-content');
+            panel.innerHTML = `
+                <div style="text-align:center;margin-top:20vh;">
+                    <h2 style="color:#fff;">Generating Artifact...</h2>
+                    <p style="color:var(--text-muted);">Gemini is analysing your context documents.</p>
+                </div>`;
+
+            const schema = schemas.find(s => s.id === activeCommandId);
+            const inputs = {};
+            if (schema.inputs) {
+                for (const key of Object.keys(schema.inputs)) {
+                    const el = document.getElementById(`input-${key}`);
+                    if (el && el.value) inputs[key] = el.value;
+                }
+            }
+
+            // Read uploaded files as text
+            const fileContents = {};
+            await Promise.all(Object.entries(uploadedFiles).map(([name, file]) =>
+                new Promise(resolve => {
+                    const reader = new FileReader();
+                    reader.onload = e => { fileContents[name] = e.target.result; resolve(); };
+                    reader.readAsText(file);
+                })
+            ));
+
+            try {
+                const res = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        command_id: activeCommandId,
+                        context_folder: document.getElementById('context_folder').value,
+                        inputs,
+                        uploaded_files: fileContents
+                    })
+                });
+                if (!res.ok) throw new Error('Server returned ' + res.status);
+                const data = await res.json();
+                lastMarkdown = data.markdown;
+                const saveBanner = data.save_path 
+                    ? `<div style="background:rgba(63,185,80,0.1);border:1px solid rgba(63,185,80,0.3);border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:12px;color:#3fb950;display:flex;align-items:center;gap:8px;">✅ Auto-saved to: <code style="color:#c9d1d9">${data.save_path}</code></div>`
+                    : '';
+                panel.innerHTML = `
+                    <div style="display:flex;gap:10px;margin-bottom:16px;">
+                        <button onclick="downloadMarkdown()" style="background:rgba(88,166,255,0.12);border:1px solid rgba(88,166,255,0.3);color:#58a6ff;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;">⬇ Download Markdown</button>
+                        <button onclick="copyMarkdown()" style="background:rgba(255,255,255,0.05);border:1px solid var(--border-color);color:var(--text-muted);padding:8px 16px;border-radius:6px;cursor:pointer;font-size:12px;">📋 Copy to Clipboard</button>
+                    </div>
+                    ${saveBanner}
+                    <div class="rendered-doc">${marked.parse(data.markdown)}</div>`;
+            } catch (err) {
+                panel.innerHTML = `
+                    <div class="rendered-doc" style="border-color:#f85149;">
+                        <h2 style="color:#f85149;">Error</h2><p>${err.message}</p>
+                    </div>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Generate Artifact ✨';
+            }
+        }
+
+        // ── Phase Overview Cards ──────────────────────────────
+        // categories: maps YAML 'category' values into each UI phase
+        const PHASES = [
+            { num: 1, name: 'Business Discovery', color: '#58a6ff', icon: '💡',
+              categories: ['setup', 'planning', 'governance'],
+              items: [
+                {icon:'🚀',t:'Project Initialization'},
+                {icon:'📅',t:'Project Plan Generation'},
+                {icon:'👥',t:'Stakeholder Analysis'},
+                {icon:'🏛️',t:'Architecture Principles'},
+                {icon:'📊',t:'Strategic Business Case'},
+                {icon:'⚠️',t:'Risk Register Generation'}
+              ] },
+            { num: 2, name: 'Technical Translation', color: '#3fb950', icon: '⚙️',
+              categories: ['design', 'analysis'],
+              items: [
+                {icon:'📋',t:'Requirements Generation'},
+                {icon:'🗄️',t:'Data Model Generation'},
+                {icon:'🏗️',t:'Architecture Diagram Generation'},
+                {icon:'🔍',t:'Technology & Service Research'}
+              ] },
+            { num: 3, name: 'Australian Governance & Compliance', color: '#f85149', icon: '🛡️',
+              categories: ['au gov compliance'],
+              items: [
+                {icon:'🔒',t:'Essential Eight Maturity Calculator'},
+                {icon:'📑',t:'NSW DAF Gateway Readiness'},
+                {icon:'🔐',t:'Australian Privacy Impact Assessment'},
+                {icon:'☁️',t:'ASD ISM / IRAP Cloud Security Assessment'},
+                {icon:'💾',t:'HCF Data Sovereignty Audit'},
+                {icon:'✅',t:'DTA Gate Evidence Generator'},
+                {icon:'📜',t:'Commonwealth Procurement Rules Generator'},
+                {icon:'🤖',t:'NSW Government AI Assurance Assessment'},
+                {icon:'📊',t:'NSW AIAF Detailed Assessment (Excel Logic)'}
+              ] },
+            { num: 4, name: 'Delivery', color: '#8957e5', icon: '🚀',
+              categories: ['delivery'],
+              items: [
+                {icon:'📝',t:'Architecture Decision Record (ADR)'},
+                {icon:'📋',t:'Agile Backlog Generator'},
+                {icon:'🗺️',t:'Delivery Roadmap'}
+              ] }
+        ];
+
+        function renderOverview() {
+            const panel = document.getElementById('main-panel-content');
+            let html = '<div class="overview-title">Ninjarchi Governance Phases</div>';
+            html += '<div class="overview-sub">Select a phase to explore its governance commands</div>';
+            html += '<div class="phase-cards">';
+            PHASES.forEach(p => {
+                // Count matching schemas for this phase
+                const matchCount = schemas.filter(s => p.categories.includes((s.category || '').toLowerCase())).length;
+                html += `<div class="phase-card" style="--card-color:${p.color}" onclick="drillPhase(${p.num})">`;
+                html += `<div class="pc-header"><span class="pc-icon">${p.icon}</span><span class="pc-phase" style="color:${p.color}">PHASE ${p.num}</span></div>`;
+                html += `<div class="pc-title">${p.name}</div><div class="pc-items">`;
+                p.items.forEach(it => {
+                    html += `<div class="pc-item"><span class="pc-item-icon">${it.icon}</span>${it.t}</div>`;
+                });
+                html += '</div>';
+                html += `<div style="margin-top:12px;font-size:11px;color:${p.color}">${matchCount} command${matchCount !== 1 ? 's' : ''} available</div>`;
+                html += '</div>';
+            });
+            html += '</div>';
+            panel.innerHTML = html;
+        }
+
+        function drillPhase(num) {
+            const phase = PHASES.find(p => p.num === num);
+            const panel = document.getElementById('main-panel-content');
+            // Match schemas whose category (lowercased) is in this phase's categories array
+            const cmds = schemas.filter(s => phase.categories.includes((s.category || '').toLowerCase()));
+
+            let html = `<button class="back-btn" onclick="renderOverview()">← Back to Overview</button>`;
+            html += `<div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">`;
+            html += `<span style="font-size:32px">${phase.icon}</span><div>`;
+            html += `<div style="font-size:11px;font-weight:700;letter-spacing:1px;color:${phase.color}">PHASE ${phase.num}</div>`;
+            html += `<div style="font-size:20px;font-weight:700;color:#fff">${phase.name}</div></div></div>`;
+            html += `<div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">${cmds.length} command${cmds.length !== 1 ? 's' : ''} in this phase</div>`;
+
+            if (cmds.length > 0) {
+                html += '<div style="display:flex;flex-direction:column;gap:10px;max-width:700px">';
+                cmds.forEach(cmd => {
+                    html += `<div class="phase-card" style="--card-color:${phase.color};padding:14px 18px;cursor:pointer" onclick="selectCommand('${cmd.id}')">`;
+                    html += `<div style="font-size:14px;font-weight:600;color:#fff">${cmd.name}</div>`;
+                    html += `<div style="font-size:12px;color:var(--text-muted);margin-top:2px">${cmd.description || ''}</div></div>`;
+                });
+                html += '</div>';
+            } else {
+                html += '<div style="display:flex;flex-direction:column;gap:8px;max-width:700px">';
+                phase.items.forEach(it => {
+                    html += `<div class="pc-item" style="padding:12px 16px;font-size:13px"><span class="pc-item-icon">${it.icon}</span>${it.t}</div>`;
+                });
+                html += '<p style="color:var(--text-muted);font-size:12px;margin-top:12px">No YAML schemas registered for this phase yet. Add schemas to <code>src/schemas/commands/</code> with <code>category: ' + phase.category + '</code>.</p></div>';
+            }
+            panel.innerHTML = html;
+        }
+
+        // ── Chat Functions ──────────────────────────────
+        function toggleChat() {
+            document.getElementById('chat-overlay').classList.toggle('open');
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+
+            const msgs = document.getElementById('chat-msgs');
+            // Add user message
+            msgs.innerHTML += `<div class="chat-msg user"><span class="chat-avatar">U</span><div class="chat-bubble">${msg}</div></div>`;
+            msgs.scrollTop = msgs.scrollHeight;
+
+            // Add typing indicator
+            const typingId = 'typing-' + Date.now();
+            msgs.innerHTML += `<div class="chat-msg bot" id="${typingId}"><span class="chat-avatar">N</span><div class="chat-bubble" style="color:var(--text-muted)">Thinking...</div></div>`;
+            msgs.scrollTop = msgs.scrollHeight;
+
+            try {
+                const contextFolder = document.getElementById('context_folder').value;
+                const res = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        command_id: activeCommandId || 'chat',
+                        context_folder: contextFolder,
+                        inputs: { question: msg },
+                        uploaded_files: {}
+                    })
+                });
+                const data = await res.json();
+                const reply = data.markdown || 'Sorry, I could not generate a response.';
+                document.getElementById(typingId).querySelector('.chat-bubble').innerHTML = marked.parse(reply);
+            } catch (err) {
+                document.getElementById(typingId).querySelector('.chat-bubble').textContent = 'Error: ' + err.message;
+            }
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</body>
+</html>

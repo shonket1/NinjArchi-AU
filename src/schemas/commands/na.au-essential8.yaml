@@ -1,0 +1,43 @@
+id: na.au-essential8
+name: Essential Eight Maturity Calculator
+description: Assesses architecture against the ACSC Essential Eight mitigation strategies and calculates maturity levels (0-3).
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.init
+  - na.diagram
+  - na.requirements
+inputs:
+  system_classification:
+    type: string
+    description: "The targeted security classification of the system (OFFICIAL, PROTECTED, SECRET)"
+    required: true
+  maturity_target:
+    type: integer
+    description: "Target Essential Eight Maturity Level (1, 2, or 3)"
+    required: true
+logic:
+  steps:
+    - action: load_reference
+      description: "Load the latest Essential Eight maturity model definitions via AU-GovScrape MCP."
+    - action: analyze_diagram
+      description: "Map architecture components and controls to the eight mitigation strategies (Application control, Patch applications, Configure Microsoft Office macro settings, User application hardening, Restrict administrative privileges, Patch operating systems, Multi-factor authentication, Regular backups)."
+    - action: evaluate_maturity
+      description: "Score each strategy (Level 0-3) based on presence and strength of controls."
+    - action: gap_analysis
+      description: "Identify drift or gaps between the evaluated maturity and the maturity_target."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-AU-E8-v[VERSION].md"
+      type: markdown
+      template: "au-essential8-report.md"
+  state_updates: []
+immune_system_hooks:
+  on_event:
+    - file_changed: "ARCHITECTURE-DIAGRAM.md"
+    - file_changed: "SECURITY-REQUIREMENTS.md"
+  drift_detection:
+    condition: "evaluated_maturity < maturity_target"
+    action: "trigger_strike"
+    strike_message: "Essential Eight Maturity Drift Detected: Target is Level {maturity_target}, but current design supports Level {evaluated_maturity}. See proposed Correction Plan."

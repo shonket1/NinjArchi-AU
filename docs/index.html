@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" class="au-template">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){var t=localStorage.getItem('ninjarchi-theme');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='light')document.documentElement.classList.add('light-mode');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark-mode')})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="NinjArchi - Enterprise Architecture Governance & Vendor Procurement Toolkit. 68 AI-assisted commands for systematic, compliant project delivery following Australian Government standards.">
+    <meta name="keywords" content="enterprise architecture, Australian government, DTA, architecture governance, vendor procurement, NinjArchi, compliance, Essential Eight, IRAP, ISM">
+    <meta name="author" content="NinjArchi">
+    <meta property="og:title" content="NinjArchi - Enterprise Architecture Governance & Vendor Procurement">
+    <meta property="og:description" content="68 AI-assisted commands for systematic, compliant architecture governance following Australian Government standards.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ninjarchi.org/">
+    <meta property="og:site_name" content="NinjArchi">
+    <meta property="og:image" content="https://ninjarchi.org/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NinjArchi - Enterprise Architecture Governance & Vendor Procurement">
+    <meta name="twitter:description" content="68 AI-assisted commands for systematic, compliant architecture governance following Australian Government standards.">
+    <meta name="twitter:image" content="https://ninjarchi.org/og-image.png">
+    <title>NinjArchi - Enterprise Architecture Governance & Vendor Procurement</title>
+    <link rel="canonical" href="https://ninjarchi.org/">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="heroes.css">
+
+    <style>
+        :root {
+            --au-blue: #002b7f;
+            --au-red: #ce1126;
+            --au-text: #0b0c0c;
+            --au-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            color: var(--au-text);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .au-header {
+            background: var(--au-blue);
+            color: white;
+            padding: 1rem 0;
+            border-bottom: 4px solid var(--au-red);
+        }
+
+        .au-header__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .au-header__brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .app-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .app-stat-card {
+            background: #f3f2f1;
+            padding: 1.5rem;
+            text-align: center;
+            border-left: 4px solid var(--au-blue);
+        }
+
+        .app-stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--au-blue);
+            line-height: 1;
+        }
+
+        .app-stat-label {
+            font-size: 1rem;
+            color: #0b0c0c;
+            margin-top: 0.5rem;
+        }
+
+        .app-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .app-feature-card {
+            border: 2px solid #b1b4b6;
+            padding: 1.5rem;
+        }
+
+        .app-phase-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #f3f2f1;
+        }
+
+        .app-phase-box {
+            background: white;
+            border: 2px solid var(--au-blue);
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .app-phase-arrow {
+            font-size: 2rem;
+            color: var(--au-blue);
+            font-weight: 700;
+        }
+
+        .app-footer {
+            background: var(--au-blue);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 4px solid var(--au-red);
+        }
+
+        .au-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .govuk-heading-l { font-size: 2.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+        .govuk-heading-m { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+        .govuk-body { font-size: 1.125rem; margin-bottom: 1rem; }
+        .govuk-link { color: var(--au-blue); text-decoration: underline; }
+        
+        .app-nav-bar { background: #000; color: #fff; padding: 0.5rem 0; }
+        .app-nav-bar__list { display: flex; list-style: none; padding: 0; margin: 0; gap: 1rem; }
+        .app-nav-bar__item a { color: #fff; text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <header class="au-header">
+        <div class="au-header__container">
+            <a href="index.html" class="au-header__brand">NinjArchi</a>
+            <nav class="app-nav-bar">
+                <ul class="app-nav-bar__list">
+                    <li class="app-nav-bar__item"><a href="commands.html">AI Commands</a></li>
+                    <li class="app-nav-bar__item"><a href="use-cases.html">Example Projects</a></li>
+                    <li class="app-nav-bar__item"><a href="guides.html">Guides</a></li>
+                    <li class="app-nav-bar__item"><a href="roles.html">Roles</a></li>
+                    <li class="app-nav-bar__item"><a href="getting-started.html">Getting Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="app-page-hero" style="background: #f3f2f1; padding: 4rem 0; text-align: center;">
+        <div class="au-container">
+            <h1 style="font-size: 3.5rem; margin: 0;">NinjArchi</h1>
+            <p style="font-size: 1.5rem; color: #505a5f;">Enterprise Architecture Governance for Australian Government & Enterprise</p>
+        </div>
+    </div>
+
+    <main class="au-container">
+        <div class="app-stats-grid">
+            <div class="app-stat-card">
+                <div class="app-stat-number">68</div>
+                <div class="app-stat-label">AI Commands</div>
+            </div>
+            <div class="app-stat-card">
+                <div class="app-stat-number">13</div>
+                <div class="app-stat-label">Categories</div>
+            </div>
+            <div class="app-stat-card">
+                <div class="app-stat-number">9</div>
+                <div class="app-stat-label">Autonomous Agents</div>
+            </div>
+            <div class="app-stat-card">
+                <div class="app-stat-number">🇦🇺</div>
+                <div class="app-stat-label">AU Focused</div>
+            </div>
+        </div>
+
+        <section id="about">
+            <h2 class="govuk-heading-l">What is NinjArchi?</h2>
+            <p class="govuk-body">NinjArchi is a toolkit for enterprise architects that transforms governance from scattered documents into a systematic, AI-assisted workflow. It provides 68 specialized commands to generate audit-ready artifacts aligned with Australian standards.</p>
+
+            <div class="app-feature-grid">
+                <div class="app-feature-card">
+                    <h3 class="govuk-heading-m">Compliant by Design</h3>
+                    <p class="govuk-body">Built-in alignment with <strong>DTA Digital Service Standard</strong>, <strong>ACSC Essential Eight</strong>, <strong>ISM</strong>, and the <strong>Privacy Act 1988</strong>.</p>
+                </div>
+                <div class="app-feature-card">
+                    <h3 class="govuk-heading-m">Accelerated Delivery</h3>
+                    <p class="govuk-body">Follow the DTA Agile Delivery phases (Discovery, Alpha, Beta, Live) with automated drafting of complex governance documents.</p>
+                </div>
+                <div class="app-feature-card">
+                    <h3 class="govuk-heading-m">Multi-AI Support</h3>
+                    <p class="govuk-body">Works natively with Claude Code, Gemini CLI, and GitHub Copilot to provide a consistent architecture co-pilot experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow">
+            <h2 class="govuk-heading-l">The Australianized Workflow</h2>
+            <div class="app-phase-flow">
+                <div class="app-phase-box">Discovery</div>
+                <div class="app-phase-arrow">&rarr;</div>
+                <div class="app-phase-box">Alpha</div>
+                <div class="app-phase-arrow">&rarr;</div>
+                <div class="app-phase-box">Beta</div>
+                <div class="app-phase-arrow">&rarr;</div>
+                <div class="app-phase-box">Live</div>
+            </div>
+            <p class="govuk-body">NinjArchi maps to the DTA project lifecycle, ensuring each stage has the correct architectural evidence for gateway reviews.</p>
+        </section>
+
+        <section id="getting-started" style="margin: 4rem 0; padding: 2rem; background: var(--au-blue); color: white; border-radius: 8px; text-align: center;">
+            <h2 style="color: white; margin-top: 0;">Ready to start?</h2>
+            <p style="font-size: 1.25rem;">Install the Claude Code plugin or Gemini CLI extension today.</p>
+            <a href="getting-started.html" style="display: inline-block; background: white; color: var(--au-blue); padding: 1rem 2rem; font-weight: 700; text-decoration: none; border-radius: 4px; margin-top: 1rem;">View Installation Guide</a>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="au-container">
+            <p>&copy; 2026 NinjArchi Toolkit. Built for Australian Government and Enterprise architects.</p>
+            <p>Aligned with Digital Transformation Agency (DTA) and Australian Cyber Security Centre (ACSC) standards.</p>
+        </div>
+    </footer>
+</body>
+</html>

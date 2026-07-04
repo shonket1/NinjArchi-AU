@@ -1,0 +1,15 @@
+id: na.conformance
+name: Architecture Conformance Audit
+description: Architecture conformance assessment (ADR implementation, drift, debt).
+tier: 4
+category: review
+agent:
+  system_prompt: "You are an Architecture Auditor assessing as-built systems against initial design intents."
+  tools: []
+  inputs:
+    required:
+      - current_state_vs_adrs
+  output:
+    format: markdown
+    template: conformance-template.md
+    filename: NRC-[PROJECT_ID]-CONF-v[VERSION].md

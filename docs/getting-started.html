@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" class="au-template">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){var t=localStorage.getItem('ninjarchi-theme');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='light')document.documentElement.classList.add('light-mode');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark-mode')})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Get started with NinjArchi in 5 minutes. Install for Claude Code, Gemini CLI, or GitHub Copilot and begin generating architecture governance artifacts following Australian Government standards.">
+    <meta name="keywords" content="NinjArchi getting started, install NinjArchi, Claude Code plugin, Gemini CLI extension, architecture governance setup, quick start guide">
+    <meta name="author" content="NinjArchi">
+    <title>Getting Started - NinjArchi</title>
+    <meta property="og:title" content="Getting Started - NinjArchi">
+    <meta property="og:description" content="Get started with NinjArchi in 5 minutes. Install for Claude Code, Gemini CLI, or GitHub Copilot and begin generating architecture governance artifacts.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ninjarchi.org/getting-started.html">
+    <meta property="og:site_name" content="NinjArchi">
+    <meta property="og:image" content="https://ninjarchi.org/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Getting Started - NinjArchi">
+    <meta name="twitter:description" content="Get started with NinjArchi in 5 minutes. Install for Claude Code, Gemini CLI, or GitHub Copilot and begin generating architecture governance artifacts.">
+    <meta name="twitter:image" content="https://ninjarchi.org/og-image.png">
+    <link rel="canonical" href="https://ninjarchi.org/getting-started.html">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="heroes.css">
+
+    <style>
+        :root {
+            --au-blue: #002b7f;
+            --au-red: #ce1126;
+            --au-text: #0b0c0c;
+            --au-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            color: var(--au-text);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .au-header {
+            background: var(--au-blue);
+            color: white;
+            padding: 1rem 0;
+            border-bottom: 4px solid var(--au-red);
+        }
+
+        .au-header__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .au-header__brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .au-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .govuk-heading-l { font-size: 2.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+        .govuk-heading-m { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+        .govuk-body { font-size: 1.125rem; margin-bottom: 1rem; }
+        .govuk-link { color: var(--au-blue); text-decoration: underline; }
+        
+        .app-nav-bar { background: #000; color: #fff; padding: 0.5rem 0; }
+        .app-nav-bar__list { display: flex; list-style: none; padding: 0; margin: 0; gap: 1rem; }
+        .app-nav-bar__item a { color: #fff; text-decoration: none; font-weight: 700; }
+
+        /* Step cards */
+        .app-step {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .app-step__number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--au-blue);
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .app-code-block {
+            background: #0b0c0c;
+            color: #00ff00;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+        }
+
+        .app-platform-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-platform-tab {
+            padding: 0.625rem 1.25rem;
+            border: 2px solid #b1b4b6;
+            background: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .app-platform-tab--active {
+            background: var(--au-blue);
+            color: #fff;
+            border-color: var(--au-blue);
+        }
+
+        .app-platform-content { display: none; }
+        .app-platform-content--active { display: block; }
+
+        .app-footer {
+            background: var(--au-blue);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 4px solid var(--au-red);
+        }
+    </style>
+</head>
+<body>
+    <header class="au-header">
+        <div class="au-header__container">
+            <a href="index.html" class="au-header__brand">NinjArchi</a>
+            <nav class="app-nav-bar">
+                <ul class="app-nav-bar__list">
+                    <li class="app-nav-bar__item"><a href="commands.html">AI Commands</a></li>
+                    <li class="app-nav-bar__item"><a href="use-cases.html">Example Projects</a></li>
+                    <li class="app-nav-bar__item"><a href="guides.html">Guides</a></li>
+                    <li class="app-nav-bar__item"><a href="roles.html">Roles</a></li>
+                    <li class="app-nav-bar__item"><a href="getting-started.html">Getting Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="au-container">
+        <h1 class="govuk-heading-l">Getting Started</h1>
+        <p class="govuk-body">Follow these steps to set up NinjArchi and generate your first Australian architecture artifact.</p>
+
+        <h2 class="govuk-heading-m">1. Choose your platform</h2>
+        <div class="app-platform-tabs">
+            <button class="app-platform-tab app-platform-tab--active" onclick="showPlatform('claude')">Claude Code</button>
+            <button class="app-platform-tab" onclick="showPlatform('gemini')">Gemini CLI</button>
+            <button class="app-platform-tab" onclick="showPlatform('copilot')">GitHub Copilot</button>
+        </div>
+
+        <div id="platform-claude" class="app-platform-content app-platform-content--active">
+            <div class="app-step">
+                <span class="app-step__number">1</span>
+                <h3 class="govuk-heading-m">Install the NinjArchi Plugin</h3>
+                <div class="app-code-block">/plugin marketplace add shonket1/ninjarchi</div>
+            </div>
+            <div class="app-step">
+                <span class="app-step__number">2</span>
+                <h3 class="govuk-heading-m">Initialize Project</h3>
+                <div class="app-code-block">/ninjarchi.init</div>
+            </div>
+        </div>
+
+        <div id="platform-gemini" class="app-platform-content">
+            <div class="app-step">
+                <span class="app-step__number">1</span>
+                <h3 class="govuk-heading-m">Install the NinjArchi Extension</h3>
+                <div class="app-code-block">gemini extensions install shonket1/ninjarchi</div>
+            </div>
+            <div class="app-step">
+                <span class="app-step__number">2</span>
+                <h3 class="govuk-heading-m">Initialize Project</h3>
+                <div class="app-code-block">/ninjarchi.init</div>
+            </div>
+        </div>
+
+        <div id="platform-copilot" class="app-platform-content">
+            <div class="app-step">
+                <span class="app-step__number">1</span>
+                <h3 class="govuk-heading-m">Install NinjArchi CLI</h3>
+                <div class="app-code-block">pip install git+https://github.com/shonket1/ninjarchi.git</div>
+            </div>
+            <div class="app-step">
+                <span class="app-step__number">2</span>
+                <h3 class="govuk-heading-m">Scaffold Copilot Prompts</h3>
+                <div class="app-code-block">ninjarchi init my-project --ai copilot</div>
+            </div>
+        </div>
+
+        <h2 class="govuk-heading-m">2. Run your first command</h2>
+        <p class="govuk-body">Once installed, try generating architecture principles aligned with Australian Government standards:</p>
+        <div class="app-code-block">/ninjarchi.principles Create principles for an Australian healthcare project</div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="au-container">
+            <p>&copy; 2026 NinjArchi Toolkit. Built for Australian Government and Enterprise architects.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPlatform(platform) {
+            document.querySelectorAll('.app-platform-content').forEach(c => c.classList.remove('app-platform-content--active'));
+            document.querySelectorAll('.app-platform-tab').forEach(t => t.classList.remove('app-platform-tab--active'));
+            document.getElementById('platform-' + platform).classList.add('app-platform-content--active');
+            event.currentTarget.classList.add('app-platform-tab--active');
+        }
+    </script>
+</body>
+</html>

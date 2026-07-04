@@ -1,0 +1,15 @@
+id: na.traceability
+name: Requirements Traceability Matrix
+description: Requirements traceability matrix generation.
+tier: 2
+category: analysis
+agent:
+  system_prompt: "You are a Lead Business Analyst ensuring complete end-to-end traceability."
+  tools: []
+  inputs:
+    required:
+      - requirements_context
+  output:
+    format: markdown
+    template: traceability-template.md
+    filename: NRC-[PROJECT_ID]-RTM-v[VERSION].md

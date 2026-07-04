@@ -1,0 +1,20 @@
+id: na.buyict
+name: BuyICT Evaluation
+description: Evaluate vendors and software on the DTA's BuyICT Digital Marketplace.
+tier: 3
+region: au
+category: procurement
+agent:
+  system_prompt: "You are a Principal Procurement Architect working in alignment with the Digital Transformation Agency (DTA) guidelines."
+  tools:
+    - web_search
+  inputs:
+    required:
+      - query
+    optional:
+      - requirements
+      - architecture_decisions
+  output:
+    format: markdown
+    template: buyict-template.md
+    filename: NRC-[PROJECT_ID]-BICT-v[VERSION].md

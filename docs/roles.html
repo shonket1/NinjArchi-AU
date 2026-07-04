@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="au-template">
+<head>
+    <meta charset="UTF-8">
+    <script>(function(){var t=localStorage.getItem('ninjarchi-theme');if(t==='dark')document.documentElement.classList.add('dark-mode');else if(t==='light')document.documentElement.classList.add('light-mode');else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark-mode')})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="NinjArchi Role Guides - 18 guides mapped to Australian Government digital and data capability roles.">
+    <title>Role Guides - NinjArchi</title>
+    <meta name="keywords" content="digital roles, data roles, APS roles, Australian government, architecture roles, capability framework, NinjArchi role guides">
+    <meta name="author" content="NinjArchi">
+    <meta property="og:title" content="Role Guides - NinjArchi">
+    <meta property="og:description" content="18 guides mapped to Australian Government digital and data capability roles with tailored NinjArchi command recommendations.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ninjarchi.org/roles.html">
+    <meta property="og:site_name" content="NinjArchi">
+    <meta property="og:image" content="https://ninjarchi.org/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Role Guides - NinjArchi">
+    <meta name="twitter:description" content="18 guides mapped to Australian Government digital and data capability roles with tailored NinjArchi command recommendations.">
+    <meta name="twitter:image" content="https://ninjarchi.org/og-image.png">
+    <link rel="canonical" href="https://ninjarchi.org/roles.html">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="heroes.css">
+
+    <style>
+        :root {
+            --au-blue: #002b7f;
+            --au-red: #ce1126;
+            --au-text: #0b0c0c;
+            --au-bg: #ffffff;
+        }
+
+        body {
+            font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            color: var(--au-text);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .au-header {
+            background: var(--au-blue);
+            color: white;
+            padding: 1rem 0;
+            border-bottom: 4px solid var(--au-red);
+        }
+
+        .au-header__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .au-header__brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .au-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .govuk-heading-l { font-size: 2.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+        .govuk-heading-m { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+        .govuk-body { font-size: 1.125rem; margin-bottom: 1rem; }
+        .govuk-link { color: var(--au-blue); text-decoration: underline; }
+        
+        .app-nav-bar { background: #000; color: #fff; padding: 0.5rem 0; }
+        .app-nav-bar__list { display: flex; list-style: none; padding: 0; margin: 0; gap: 1rem; }
+        .app-nav-bar__item a { color: #fff; text-decoration: none; font-weight: 700; }
+
+        /* Role Family */
+        .app-role-family {
+            margin-bottom: 2.5rem;
+        }
+
+        .app-role-family__heading {
+            border-left: 4px solid var(--au-blue);
+            padding-left: 1rem;
+        }
+
+        .app-role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .app-role-card {
+            border: 2px solid #b1b4b6;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: border-color 0.15s;
+        }
+
+        .app-role-card:hover {
+            border-color: var(--au-blue);
+            background: #f8f8f8;
+        }
+
+        .app-role-card__title {
+            font-weight: 700;
+            color: var(--au-blue);
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-role-card__badge {
+            display: inline-block;
+            background: var(--au-blue);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 2px;
+            font-weight: 700;
+        }
+
+        .app-role-card__desc {
+            color: #505a5f;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        .app-footer {
+            background: var(--au-blue);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 4px solid var(--au-red);
+        }
+    </style>
+</head>
+<body>
+    <header class="au-header">
+        <div class="au-header__container">
+            <a href="index.html" class="au-header__brand">NinjArchi</a>
+            <nav class="app-nav-bar">
+                <ul class="app-nav-bar__list">
+                    <li class="app-nav-bar__item"><a href="commands.html">AI Commands</a></li>
+                    <li class="app-nav-bar__item"><a href="use-cases.html">Example Projects</a></li>
+                    <li class="app-nav-bar__item"><a href="guides.html">Guides</a></li>
+                    <li class="app-nav-bar__item"><a href="roles.html">Roles</a></li>
+                    <li class="app-nav-bar__item"><a href="getting-started.html">Getting Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="au-container">
+        <h1 class="govuk-heading-l">Role Guides</h1>
+        <p class="govuk-body">Tailored command recommendations mapped to Australian Government digital and data capability roles.</p>
+
+        <div style="background: #f3f2f1; padding: 1.5rem; border-radius: 4px; margin-bottom: 2.5rem;">
+            <p class="govuk-body" style="margin-bottom: 0;">Each guide lists the primary NinjArchi commands for that role, explains how they fit into your day-to-day responsibilities, and provides recommended workflows for common tasks.</p>
+        </div>
+
+        <!-- Architecture Family -->
+        <div class="app-role-family">
+            <h2 class="govuk-heading-m app-role-family__heading">Architecture</h2>
+            <div class="app-role-grid">
+                <a href="guide-viewer.html?guide=roles/enterprise-architect" class="app-role-card">
+                    <div class="app-role-card__title">Enterprise Architect</div>
+                    <span class="app-role-card__badge">12 commands</span>
+                    <div class="app-role-card__desc">Governance, strategy, and standards across the organisation</div>
+                </a>
+                <a href="guide-viewer.html?guide=roles/solution-architect" class="app-role-card">
+                    <div class="app-role-card__title">Solution Architect</div>
+                    <span class="app-role-card__badge">10 commands</span>
+                    <div class="app-role-card__desc">Solution design aligned to requirements and patterns</div>
+                </a>
+                <a href="guide-viewer.html?guide=roles/security-architect" class="app-role-card">
+                    <div class="app-role-card__title">Security Architect</div>
+                    <span class="app-role-card__badge">5 commands</span>
+                    <div class="app-role-card__desc">Threat modelling and ACSC/ISM compliance design</div>
+                </a>
+                <a href="guide-viewer.html?guide=roles/data-architect" class="app-role-card">
+                    <div class="app-role-card__title">Data Architect</div>
+                    <span class="app-role-card__badge">4 commands</span>
+                    <div class="app-role-card__desc">Data modelling, strategy, and privacy assessments</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Product and Delivery Family -->
+        <div class="app-role-family">
+            <h2 class="govuk-heading-m app-role-family__heading">Product &amp; Delivery</h2>
+            <div class="app-role-grid">
+                <a href="guide-viewer.html?guide=roles/product-manager" class="app-role-card">
+                    <div class="app-role-card__title">Product Manager</div>
+                    <span class="app-role-card__badge">5 commands</span>
+                    <div class="app-role-card__desc">Strategy, backlog, stakeholder engagement, and roadmaps</div>
+                </a>
+                <a href="guide-viewer.html?guide=roles/delivery-manager" class="app-role-card">
+                    <div class="app-role-card__title">Delivery Manager</div>
+                    <span class="app-role-card__badge">6 commands</span>
+                    <div class="app-role-card__desc">Agile delivery, project planning, and risk management</div>
+                </a>
+                <a href="guide-viewer.html?guide=roles/business-analyst" class="app-role-card">
+                    <div class="app-role-card__title">Business Analyst</div>
+                    <span class="app-role-card__badge">4 commands</span>
+                    <div class="app-role-card__desc">Requirements elicitation and stakeholder driver mapping</div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="app-footer">
+        <div class="au-container">
+            <p>&copy; 2026 NinjArchi Toolkit. Built for Australian Government and Enterprise architects.</p>
+        </div>
+    </footer>
+</body>
+</html>

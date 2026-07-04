@@ -1,0 +1,137 @@
+# Australian AI Ethics & Assurance Assessment
+
+> **Template Origin**: Australia’s AI Ethics Principles | **NinjArchi Version**: [VERSION] | **Command**: `/ninjarchi.au-ai-ethics`
+
+## Document Control
+
+| Field | Value |
+|-------|-------|
+| **Document ID** | {document_id} |
+| **Document Type** | AI Ethics & Assurance Assessment |
+| **Project** | [PROJECT_NAME] (Project [PROJECT_ID]) |
+| **Classification** | [UNCLASSIFIED / PROTECTED / SECRET / TOP SECRET] |
+| **Status** | [DRAFT / IN_REVIEW / APPROVED / PUBLISHED / SUPERSEDED / ARCHIVED] |
+| **Version** | [VERSION] |
+| **Created Date** | [YYYY-MM-DD] |
+| **Last Modified** | [YYYY-MM-DD] |
+| **Review Cycle** | [Monthly / Quarterly / Annual / On-Demand] |
+| **Next Review Date** | [YYYY-MM-DD] |
+| **Owner** | [OWNER_NAME_AND_ROLE] |
+| **Reviewed By** | [REVIEWER_NAME] on [DATE] or [PENDING] |
+| **Approved By** | [APPROVER_NAME] on [DATE] or [PENDING] |
+| **Distribution** | [DISTRIBUTION_LIST] |
+
+## Revision History
+
+| Version | Date | Author | Changes | Approved By | Approval Date |
+|---------|------|--------|---------|-------------|---------------|
+| [VERSION] | [DATE] | NinjArchi AI | Initial creation from `/ninjarchi.au-ai-ethics` command | [PENDING] | [PENDING] |
+
+---
+
+## 1. Executive Summary
+**Purpose**: High-level overview of the AI system's ethical posture.
+
+**System Description**: [Describe the AI system, its purpose, and its primary functions]
+
+**Overall Ethics Rating**: [LOW / MEDIUM / HIGH RISK]
+
+---
+
+## 2. Ethical Principle Assessment
+
+### 2.1 Human, Social and Environmental Wellbeing
+**Question**: How does the system benefit individuals, society, and the environment?
+
+- **Impact Analysis**: [Describe positive and negative impacts]
+- **Mitigation for Harm**: [What steps are taken to minimize negative impacts?]
+
+### 2.2 Human-Centred Values
+**Question**: Does the system respect human rights, diversity, and individual autonomy?
+
+- **Human Rights Alignment**: [Assessment against Australian Human Rights standards]
+- **Autonomy**: [Can users easily opt-out or override the AI?]
+
+### 2.3 Fairness
+**Question**: Is the system inclusive, accessible, and free from unfair discrimination?
+
+- **Bias Testing**: [Describe methods used to test for algorithmic bias]
+- **Accessibility**: [How is the system usable by people with disabilities?]
+
+### 2.4 Privacy Protection and Security
+**Question**: Does the system uphold privacy rights and ensure data security?
+
+- **Privacy Assessment**: [Link to AU-PIA artifact]
+- **Security Controls**: [Link to Secure by Design / ISM assessment]
+
+### 2.5 Reliability and Safety
+**Question**: Does the system operate reliably in accordance with its intended purpose?
+
+- **Testing Regime**: [Summary of reliability and safety testing]
+- **Failure Modes**: [How does the system behave when it fails?]
+
+### 2.6 Transparency and Explainability
+**Question**: Is it clear when AI is being used and how decisions are made?
+
+- **Disclosure**: [How are users informed they are interacting with an AI?]
+- **Explainability**: [Can the system provide a human-understandable reason for its output?]
+
+### 2.7 Contestability
+**Question**: Can people challenge the use or output of the AI system?
+
+- **Appeal Process**: [Describe the mechanism for users to challenge a decision]
+- **Human Review**: [Who reviews contested AI outputs?]
+
+### 2.8 Accountability
+**Question**: Who is identifiable and accountable for the AI system’s outcomes?
+
+- **Role Assignment**: [Identify the Senior Accountable Officer]
+- **Governance Framework**: [Describe the oversight body or process]
+
+---
+
+## 3. Ethical Risk Register
+
+| Risk ID | Principle Affected | Risk Description | Treatment / Control | Residual Risk |
+|:---|:---|:---|:---|:---|
+| ER-001 | [Principle] | [Description] | [Treatment] | [L/M/H] |
+
+## 4. OAIC ADM Transparency Architecture
+| ADM Component | Visibility | Human Oversight Mechanism | Architectural Traceability |
+|:---|:---|:---|:---|
+| [e.g., Automated Screening] | [e.g., Explainable AI Logging] | [e.g., Exception workflow] | [Link to architecture diagram] |
+
+## 5. GenAI & Agentic Specific Controls
+| Control Area | Implementation | Effectiveness | Residual Risk |
+|:---|:---|:---|:---|
+| **Hallucination Mitigation** | [e.g., RAG grounding] | [High/Med/Low] | [L/M/H] |
+| **Prompt Injection Defense** | [e.g., Input sanitization] | [High/Med/Low] | [L/M/H] |
+| **Agentic Action Boundaries** | [e.g., Human-in-the-loop] | [High/Med/Low] | [L/M/H] |
+
+## 6. Board Reporting & AIAF Escalation
+**Escalation Path**: [Describe the exact pathway for escalating severe AI risks to the Board or Executive level.]
+**AIAF Registration Status**: [Is this system registered under the AU AI Assurance Framework?]
+
+---
+
+## 7. Conclusion and Recommendations
+
+**Final Assessment**: [Summary of findings]
+
+**Mandatory Actions**:
+1. [Action 1]
+2. [Action 2]
+
+---
+
+## Generation Metadata
+
+**Generated by**: NinjArchi `/ninjarchi.au-ai-ethics` command
+**Generated on**: [DATE]
+**NinjArchi Version**: [VERSION]
+**Project**: [PROJECT_NAME]
+**Model**: [AI_MODEL]
+
+
+---
+> **Compliance Disclaimer**: This document was generated by an AI assistant as an acceleration tool. It does not constitute certified legal, security, or architectural advice. Regulatory frameworks (IRAP, APRA, SOCI, TGA, Privacy Act) evolve rapidly. A certified human expert must review and validate this output against the latest official government policy before submission to any formal governance or audit board.

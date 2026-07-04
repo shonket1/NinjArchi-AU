@@ -1,0 +1,16 @@
+id: na.aws-research
+name: AWS Service Research
+description: AWS service research (via AWS Knowledge MCP or Web Search).
+tier: 4
+category: research
+agent:
+  system_prompt: "You are an AWS Solutions Architect Specialist conducting deep-dive technical research."
+  tools:
+    - web_search
+  inputs:
+    required:
+      - topic
+  output:
+    format: markdown
+    template: aws-research-template.md
+    filename: NRC-[PROJECT_ID]-AWS-v[VERSION].md

@@ -1,0 +1,29 @@
+id: na.au-data-sovereignty
+name: Hosting Certification Framework (HCF) Audit
+description: Audits cloud architecture for compliance with the Certified Strategic
+  or Certified Assured hosting requirements under the HCF.
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+- na.requirements
+- na.diagram
+- na.hld-review
+inputs:
+  target_certification:
+    type: string
+    description: The targeted HCF certification (Certified Strategic / Certified Assured).
+    required: true
+logic:
+  steps:
+  - action: evaluate_data_residency
+    description: Analyze the cloud hosting topology to verify onshore data residency
+      and sovereign controls.
+  - action: ownership_audit
+    description: Check vendor dependencies against foreign ownership/control risk
+      factors as per the HCF.
+outputs:
+  artifacts:
+  - filename: NRC-[PROJECT_ID]-AU-HCF-v[VERSION].md
+    type: markdown
+    template: au-data-sovereignty-template.md

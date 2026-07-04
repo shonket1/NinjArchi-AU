@@ -1,0 +1,15 @@
+id: na.aws-resilience
+name: AWS Cloud Resilience Assessment
+description: AWS Cloud Resilience assessment (RTO/RPO, fault isolation, chaos readiness).
+tier: 4
+category: review
+agent:
+  system_prompt: "You are an AWS Reliability Specialist."
+  tools: []
+  inputs:
+    required:
+      - aws_architecture
+  output:
+    format: markdown
+    template: aws-resilience-template.md
+    filename: NRC-[PROJECT_ID]-AWSRES-v[VERSION].md

@@ -1,0 +1,15 @@
+id: na.principles-compliance
+name: Architecture Principles Compliance
+description: Architecture principles compliance (RAG evidence).
+tier: 4
+category: review
+agent:
+  system_prompt: "You are an Architecture Governance Auditor evaluating designs against foundational principles."
+  tools: []
+  inputs:
+    required:
+      - target_design
+  output:
+    format: markdown
+    template: principles-compliance-template.md
+    filename: NRC-[PROJECT_ID]-PRIN-COMP-v[VERSION].md

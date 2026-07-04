@@ -1,0 +1,35 @@
+id: na.plan
+name: Project Plan Generation
+description: Create project plan with timeline, phases, gates, and Mermaid diagrams
+tier: 0
+region: uk
+category: planning
+inputs:
+  project_id:
+    type: string
+    description: "Project ID or initiative, e.g. '001', 'Alpha phase'"
+    required: false
+logic:
+  steps:
+    - action: read_template
+      description: "Read the project-plan-template.md file"
+    - action: read_context
+      description: "Read existing STKE, REQ, PRIN, SBC, RISK artifacts"
+    - action: read_external_docs
+      description: "Read external documents and policies"
+    - action: interactive_configuration
+      description: "Ask user about approach and complexity"
+    - action: determine_complexity
+      description: "Determine project complexity tier (Small, Medium, Large)"
+    - action: load_mermaid_syntax
+      description: "Read Mermaid syntax references for Gantt and flowcharts"
+    - action: create_plan
+      description: "Create the comprehensive project plan including Gantt timeline, Workflow gates, Phase details, and NinjaArchi integration"
+    - action: summarize
+      description: "Provide summary of the created project plan"
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-PLAN-v[VERSION].md"
+      type: "markdown"
+      template: "project-plan-template.md"
+  state_updates: []

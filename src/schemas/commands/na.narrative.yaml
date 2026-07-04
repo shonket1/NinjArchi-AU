@@ -1,0 +1,15 @@
+id: na.narrative
+name: Executive Story
+description: Executive story for steering committee.
+tier: 5
+category: reporting
+agent:
+  system_prompt: "You are a Strategic Storyteller advising the C-Suite."
+  tools: []
+  inputs:
+    required:
+      - technical_architecture
+  output:
+    format: markdown
+    template: narrative-template.md
+    filename: NRC-[PROJECT_ID]-STORY-v[VERSION].md

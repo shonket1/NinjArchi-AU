@@ -1,0 +1,15 @@
+id: na.deck
+name: MARP Presentation Slides
+description: MARP presentation slides from project artifacts.
+tier: 5
+category: reporting
+agent:
+  system_prompt: "You are an Executive Communications Specialist."
+  tools: []
+  inputs:
+    required:
+      - architecture_documents
+  output:
+    format: markdown
+    template: deck-template.md
+    filename: NRC-[PROJECT_ID]-DECK-v[VERSION].md

@@ -1,0 +1,26 @@
+id: agent.sentry
+name: Governance Sentry
+type: sentry
+description: Actively monitors the workspace for architectural drift and calculates Governance Health Scores.
+trigger_events:
+  - "file_changed: *.md"
+memory_access:
+  read:
+    - "**/*.md"
+    - "manifest.json"
+  write: []
+tool_permissions:
+  - "read_file"
+  - "mcp_search"
+logic:
+  steps:
+    - action: "analyze_diff"
+      description: "Analyze the changes in the modified markdown file."
+    - action: "traceability_check"
+      description: "Verify that all requirements trace back to a parent goal."
+    - action: "principle_alignment"
+      description: "Check if the changes violate any Tier 0 Architecture Principles."
+    - action: "calculate_health_score"
+      description: "Compute the Governance Health Score based on compliance checks."
+    - action: "trigger_drift"
+      description: "If the Health Score drops below the threshold, emit a 'drift_detected' event."

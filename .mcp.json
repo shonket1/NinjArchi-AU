@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "aws-knowledge": {
+      "type": "http",
+      "url": "https://knowledge-mcp.global.api.aws"
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "ibm-cloud-knowledge": {
+      "type": "http",
+      "url": "https://mcp.cloud.ibm.com/api"
+    },
+    "au-govscrape": {
+      "type": "http",
+      "url": "https://govreposcrape-api-1060386346356.us-central1.run.app/mcp"
+    }
+  }
+}

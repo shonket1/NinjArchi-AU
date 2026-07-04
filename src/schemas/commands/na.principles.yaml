@@ -1,0 +1,37 @@
+id: na.principles
+name: Architecture Principles Generation
+description: Create or update enterprise architecture principles
+tier: 0
+region: global
+category: governance
+inputs:
+  domain:
+    type: string
+    description: "Domain or focus, e.g. 'cloud-first', 'data governance'"
+    required: false
+logic:
+  steps:
+    - action: read_template
+      description: "Read the architecture-principles-template.md file"
+    - action: read_external_docs
+      description: "Read any global policies listed in the project context"
+    - action: understand_request
+      description: "Determine if creating, adding, updating, or tailoring principles"
+    - action: generate_principles
+      description: "Generate comprehensive, technology-agnostic principles"
+    - action: ensure_actionable
+      description: "Ensure each principle includes clear statement, rationale, implications, validation gates, examples, and common violations"
+    - action: industry_customization
+      description: "Customize for industry (e.g., Financial Services, Healthcare, Retail, Government)"
+    - action: detect_version
+      description: "Check for existing NRC-000-PRIN-v*.md and determine version increment"
+    - action: populate_fields
+      description: "Populate document control fields, revision history, and metadata footer"
+    - action: summarize
+      description: "Provide summary of created principles and next steps"
+outputs:
+  artifacts:
+    - filename: "NRC-000-PRIN-v[VERSION].md"
+      type: "markdown"
+      template: "architecture-principles-template.md"
+  state_updates: []

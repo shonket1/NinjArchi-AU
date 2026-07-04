@@ -1,0 +1,24 @@
+id: na.tga-samd
+name: TGA Software as a Medical Device
+description: Evaluates the architecture against the Australian TGA SaMD requirements and ISO 13485.
+tier: 10
+region: au
+category: AU HealthTech Compliance
+dependencies:
+  - na.au-ai-ethics
+  - na.pia
+  - na.au-data-sovereignty
+  - na.cps-230
+  - na.risk
+inputs: {}
+logic:
+  steps:
+    - action: assess_samd_classification
+      description: "Map software intended purpose to TGA SaMD classification rules (Class I, IIa, IIb, III)."
+    - action: evaluate_qms
+      description: "Assess MLOps pipeline for ISO 13485 and clinical validation procedures."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-TGA-v[VERSION].md"
+      type: markdown
+      template: "tga-samd-template.md"

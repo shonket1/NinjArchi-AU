@@ -1,0 +1,598 @@
+{
+  "generated": "2026-01-24T12:00:00Z",
+  "repository": {
+    "owner": "shonket1",
+    "name": "ninjarchi",
+    "branch": "main"
+  },
+  "global": [
+    {
+      "path": "README.md",
+      "title": "NinjaArchi Overview",
+      "category": "Overview"
+    },
+    {
+      "path": "docs/README.md",
+      "title": "Documentation Index",
+      "category": "Overview"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "title": "Changelog",
+      "category": "Overview"
+    },
+    {
+      "path": "docs/DEPENDENCY-MATRIX.md",
+      "title": "Command Dependencies",
+      "category": "Overview"
+    },
+    {
+      "path": "docs/WORKFLOW-DIAGRAMS.md",
+      "title": "Workflow Diagrams",
+      "category": "Overview"
+    },
+    {
+      "path": "docs/TOKEN-LIMITS.md",
+      "title": "Token Limits Guide",
+      "category": "Technical"
+    }
+  ],
+  "projects": [
+    {
+      "id": "guides-core",
+      "name": "Core Workflow Guides",
+      "documents": [
+        {
+          "path": "docs/guides/plan.md",
+          "title": "Project Plan",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/principles.md",
+          "title": "Architecture Principles",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/stakeholders.md",
+          "title": "Stakeholder Analysis",
+          "category": "Discovery"
+        },
+        {
+          "path": "docs/guides/risk-management.md",
+          "title": "Risk Management",
+          "category": "Governance"
+        },
+        {
+          "path": "docs/guides/risk.md",
+          "title": "Risk Command",
+          "category": "Governance"
+        },
+        {
+          "path": "docs/guides/business-case.md",
+          "title": "Business Case (SBC)",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/sbc.md",
+          "title": "SBC Command",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/requirements.md",
+          "title": "Requirements Definition",
+          "category": "Discovery"
+        },
+        {
+          "path": "docs/guides/roadmap.md",
+          "title": "Roadmap",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/backlog.md",
+          "title": "Product Backlog",
+          "category": "Planning"
+        },
+        {
+          "path": "docs/guides/traceability.md",
+          "title": "Traceability",
+          "category": "Governance"
+        }
+      ]
+    },
+    {
+      "id": "guides-architecture",
+      "name": "Architecture Guides",
+      "documents": [
+        {
+          "path": "docs/guides/platform-design.md",
+          "title": "Platform Design",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/data-model.md",
+          "title": "Data Model",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/data-mesh-contract.md",
+          "title": "Data Mesh Contract",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/wardley-mapping.md",
+          "title": "Wardley Mapping",
+          "category": "Strategy"
+        },
+        {
+          "path": "docs/guides/wardley.md",
+          "title": "Wardley Command",
+          "category": "Strategy"
+        },
+        {
+          "path": "docs/guides/diagram.md",
+          "title": "Architecture Diagrams",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/adr.md",
+          "title": "Architecture Decision Records",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/design-review.md",
+          "title": "Design Reviews",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/hld-review.md",
+          "title": "HLD Review",
+          "category": "Architecture"
+        },
+        {
+          "path": "docs/guides/dld-review.md",
+          "title": "DLD Review",
+          "category": "Architecture"
+        }
+      ]
+    },
+    {
+      "id": "guides-research",
+      "name": "Research & Analysis Guides",
+      "documents": [
+        {
+          "path": "docs/guides/research.md",
+          "title": "Research",
+          "category": "Research"
+        },
+        {
+          "path": "docs/guides/analyze.md",
+          "title": "Governance Analysis",
+          "category": "Analysis"
+        },
+        {
+          "path": "docs/guides/principles-compliance.md",
+          "title": "Principles Compliance",
+          "category": "Compliance"
+        },
+        {
+          "path": "docs/guides/story.md",
+          "title": "Project Story",
+          "category": "Analysis"
+        }
+      ]
+    },
+    {
+      "id": "guides-compliance",
+      "name": "Compliance Guides",
+      "documents": [
+        {
+          "path": "docs/guides/dpia.md",
+          "title": "Data Protection Impact Assessment",
+          "category": "Privacy"
+        },
+        {
+          "path": "docs/guides/service-assessment.md",
+          "title": "DTA Service Assessment",
+          "category": "Australian Government"
+        }
+      ]
+    },
+    {
+      "id": "guides-au-gov",
+      "name": "Australian Government Guides",
+      "documents": [
+        {
+          "path": "docs/guides/aus-technology-code-of-practice.md",
+          "title": "Digital Service Standard",
+          "category": "Standards"
+        },
+        {
+          "path": "docs/guides/dss.md",
+          "title": "Digital Service Standard Command",
+          "category": "Standards"
+        },
+        {
+          "path": "docs/guides/aus-ai-playbook.md",
+          "title": "AI Assurance Framework",
+          "category": "AI Governance"
+        },
+        {
+          "path": "docs/guides/ai-playbook.md",
+          "title": "AI Assurance Framework Command",
+          "category": "AI Governance"
+        },
+        {
+          "path": "docs/guides/aus-algorithmic-transparency.md",
+          "title": "AI Transparency Statement",
+          "category": "AI Governance"
+        },
+        {
+          "path": "docs/guides/atrs.md",
+          "title": "ATRS Command",
+          "category": "AI Governance"
+        },
+        {
+          "path": "docs/guides/aus-secure-by-design.md",
+          "title": "Secure by Design (AU)",
+          "category": "Security"
+        },
+        {
+          "path": "docs/guides/secure.md",
+          "title": "Secure Command",
+          "category": "Security"
+        },
+        {
+          "path": "docs/guides/aus-digital-marketplace.md",
+          "title": "BuyICT Marketplace",
+          "category": "Procurement"
+        },
+        {
+          "path": "docs/guides/aus-cloud-search.md",
+          "title": "Cloud Marketplace Search",
+          "category": "Procurement"
+        },
+        {
+          "path": "docs/guides/aus-cloud-clarify.md",
+          "title": "Cloud Marketplace Clarify",
+          "category": "Procurement"
+        },
+        {
+          "path": "docs/guides/aus-standards-map.md",
+          "title": "DTA Standards Map",
+          "category": "Standards"
+        }
+      ]
+    },
+    {
+      "id": "guides-au-defence",
+      "name": "Australian Defence Guides",
+      "documents": [
+        {
+          "path": "docs/guides/aus-defence-secure-by-design.md",
+          "title": "Defence Secure by Design",
+          "category": "Security"
+        },
+        {
+          "path": "docs/guides/aus-defence-security.md",
+          "title": "Defence Security Command",
+          "category": "Security"
+        },
+        {
+          "path": "docs/guides/aus-ai-assurance.md",
+          "title": "AI Assurance (Defence)",
+          "category": "AI Governance"
+        }
+      ]
+    },
+    {
+      "id": "guides-procurement",
+      "name": "Procurement Guides",
+      "documents": [
+        {
+          "path": "docs/guides/procurement.md",
+          "title": "Vendor Procurement",
+          "category": "Procurement"
+        },
+        {
+          "path": "docs/guides/sow.md",
+          "title": "Statement of Work",
+          "category": "Procurement"
+        },
+        {
+          "path": "docs/guides/evaluate.md",
+          "title": "Vendor Evaluation",
+          "category": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "guides-devops",
+      "name": "DevOps & Operations Guides",
+      "documents": [
+        {
+          "path": "docs/guides/operationalize.md",
+          "title": "Operational Readiness",
+          "category": "Operations"
+        },
+        {
+          "path": "docs/guides/devops.md",
+          "title": "DevOps Strategy",
+          "category": "DevOps"
+        },
+        {
+          "path": "docs/guides/mlops.md",
+          "title": "MLOps Strategy",
+          "category": "MLOps"
+        },
+        {
+          "path": "docs/guides/finops.md",
+          "title": "FinOps Strategy",
+          "category": "FinOps"
+        },
+        {
+          "path": "docs/guides/servicenow.md",
+          "title": "ServiceNow Design",
+          "category": "ITSM"
+        }
+      ]
+    },
+    {
+      "id": "guides-publishing",
+      "name": "Documentation & Publishing",
+      "documents": [
+        {
+          "path": "docs/guides/pages.md",
+          "title": "GitHub Pages Generator",
+          "category": "Publishing"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "name": "Document Templates",
+      "documents": [
+        {
+          "path": ".ninjarchi/templates/architecture-principles-template.md",
+          "title": "Architecture Principles Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/requirements-template.md",
+          "title": "Requirements Template",
+          "category": "Discovery"
+        },
+        {
+          "path": ".ninjarchi/templates/stakeholder-drivers-template.md",
+          "title": "Stakeholder Drivers Template",
+          "category": "Discovery"
+        },
+        {
+          "path": ".ninjarchi/templates/risk-register-template.md",
+          "title": "Risk Register Template",
+          "category": "Governance"
+        },
+        {
+          "path": ".ninjarchi/templates/sbc-template.md",
+          "title": "SBC Template",
+          "category": "Planning"
+        },
+        {
+          "path": ".ninjarchi/templates/roadmap-template.md",
+          "title": "Roadmap Template",
+          "category": "Planning"
+        },
+        {
+          "path": ".ninjarchi/templates/backlog-template.md",
+          "title": "Backlog Template",
+          "category": "Planning"
+        },
+        {
+          "path": ".ninjarchi/templates/data-model-template.md",
+          "title": "Data Model Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/data-mesh-contract-template.md",
+          "title": "Data Mesh Contract Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/platform-design-template.md",
+          "title": "Platform Design Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/wardley-map-template.md",
+          "title": "Wardley Map Template",
+          "category": "Strategy"
+        },
+        {
+          "path": ".ninjarchi/templates/architecture-diagram-template.md",
+          "title": "Architecture Diagram Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/adr-template.md",
+          "title": "ADR Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/hld-review-template.md",
+          "title": "HLD Review Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/dld-review-template.md",
+          "title": "DLD Review Template",
+          "category": "Architecture"
+        },
+        {
+          "path": ".ninjarchi/templates/research-findings-template.md",
+          "title": "Research Findings Template",
+          "category": "Research"
+        },
+        {
+          "path": ".ninjarchi/templates/evaluation-criteria-template.md",
+          "title": "Evaluation Criteria Template",
+          "category": "Procurement"
+        },
+        {
+          "path": ".ninjarchi/templates/vendor-scoring-template.md",
+          "title": "Vendor Scoring Template",
+          "category": "Procurement"
+        },
+        {
+          "path": ".ninjarchi/templates/sow-template.md",
+          "title": "Statement of Work Template",
+          "category": "Procurement"
+        },
+        {
+          "path": ".ninjarchi/templates/traceability-matrix-template.md",
+          "title": "Traceability Matrix Template",
+          "category": "Governance"
+        },
+        {
+          "path": ".ninjarchi/templates/principles-compliance-assessment-template.md",
+          "title": "Principles Compliance Template",
+          "category": "Governance"
+        },
+        {
+          "path": ".ninjarchi/templates/story-template.md",
+          "title": "Project Story Template",
+          "category": "Governance"
+        },
+        {
+          "path": ".ninjarchi/templates/dpia-template.md",
+          "title": "PIA Template",
+          "category": "Privacy"
+        },
+        {
+          "path": ".ninjarchi/templates/service-assessment-prep-template.md",
+          "title": "Service Assessment Prep Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/dss-review-template.md",
+          "title": "Digital Service Standard Assessment Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/aus-gov-ai-playbook-template.md",
+          "title": "AI Assurance Framework Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/aus-gov-atrs-template.md",
+          "title": "AI Transparency Statement Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/aus-gov-secure-by-design-template.md",
+          "title": "Secure by Design Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/aus-defence-secure-by-design-template.md",
+          "title": "Defence Secure by Design Template",
+          "category": "Australian Defence"
+        },
+        {
+          "path": ".ninjarchi/templates/aus-defence-ai-assurance-template.md",
+          "title": "Defence AI Assurance Template",
+          "category": "Australian Defence"
+        },
+        {
+          "path": ".ninjarchi/templates/devops-template.md",
+          "title": "DevOps Strategy Template",
+          "category": "Operations"
+        },
+        {
+          "path": ".ninjarchi/templates/mlops-template.md",
+          "title": "MLOps Strategy Template",
+          "category": "Operations"
+        },
+        {
+          "path": ".ninjarchi/templates/finops-template.md",
+          "title": "FinOps Strategy Template",
+          "category": "Operations"
+        },
+        {
+          "path": ".ninjarchi/templates/operationalize-template.md",
+          "title": "Operational Readiness Template",
+          "category": "Operations"
+        },
+        {
+          "path": ".ninjarchi/templates/servicenow-design-template.md",
+          "title": "ServiceNow Design Template",
+          "category": "Operations"
+        },
+        {
+          "path": ".ninjarchi/templates/analysis-report-template.md",
+          "title": "Governance Analysis Report Template",
+          "category": "Governance"
+        },
+        {
+          "path": ".ninjarchi/templates/architecture-strategy-template.md",
+          "title": "Architecture Strategy Template",
+          "category": "Planning"
+        },
+        {
+          "path": ".ninjarchi/templates/aws-research-template.md",
+          "title": "AWS Research Template",
+          "category": "Research"
+        },
+        {
+          "path": ".ninjarchi/templates/azure-research-template.md",
+          "title": "Azure Research Template",
+          "category": "Research"
+        },
+        {
+          "path": ".ninjarchi/templates/datascout-template.md",
+          "title": "Data Source Discovery Template",
+          "category": "Research"
+        },
+        {
+          "path": ".ninjarchi/templates/dos-requirements-template.md",
+          "title": "DOS Requirements Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/gcloud-clarify-template.md",
+          "title": "G-Cloud Clarification Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/gcloud-requirements-template.md",
+          "title": "G-Cloud Requirements Template",
+          "category": "Australian Government"
+        },
+        {
+          "path": ".ninjarchi/templates/pages-template.html",
+          "title": "GitHub Pages Template",
+          "category": "Publishing"
+        },
+        {
+          "path": ".ninjarchi/templates/project-plan-template.md",
+          "title": "Project Plan Template",
+          "category": "Planning"
+        }
+      ]
+    },
+    {
+      "id": "articles",
+      "name": "Articles",
+      "documents": [
+        {
+          "path": "docs/articles/ninjarchi-medium-linkedin-article.md",
+          "title": "NinjaArchi Article",
+          "category": "Marketing"
+        },
+        {
+          "path": "docs/articles/ninjarchi-linkedin-post.md",
+          "title": "LinkedIn Post",
+          "category": "Marketing"
+        }
+      ]
+    }
+  ]
+}

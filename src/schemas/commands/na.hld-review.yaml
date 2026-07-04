@@ -1,0 +1,15 @@
+id: na.hld-review
+name: High-Level Design Review
+description: High-Level Design (HLD) review against best practices.
+tier: 4
+category: review
+agent:
+  system_prompt: "You are a Principal Solutions Architect tasked with reviewing a High-Level Design (HLD)."
+  tools: []
+  inputs:
+    required:
+      - design_context
+  output:
+    format: markdown
+    template: hld-review-template.md
+    filename: NRC-[PROJECT_ID]-HLD-REV-v[VERSION].md

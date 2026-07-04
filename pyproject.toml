@@ -1,0 +1,68 @@
+[project]
+name = "ninjarchi-cli"
+version = "1.3.0"
+description = "NinjArchi CLI - Enterprise Architecture Governance & Vendor Procurement Toolkit"
+requires-python = ">=3.11"
+dependencies = [
+    "typer",
+    "rich",
+    "httpx[socks]",
+    "platformdirs",
+    "readchar",
+    "truststore>=0.10.4",
+    "pyyaml",
+    "jsonschema",
+    "jinja2",
+]
+authors = [{ name = "NinjArchi Contributors", email = "support@presira.ai" }]
+readme = "README.md"
+license = { text = "MIT" }
+keywords = [
+    "architecture",
+    "enterprise",
+    "governance",
+    "procurement",
+    "rfp",
+    "vendor-selection",
+    "australian-government",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/shonket1/ninjarchi"
+Documentation = "https://github.com/shonket1/ninjarchi/blob/main/README.md"
+Repository = "https://github.com/shonket1/ninjarchi"
+Issues = "https://github.com/shonket1/ninjarchi/issues"
+
+[project.scripts]
+ninjarchi = "ninjarchi_cli.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ninjarchi_cli", "src/ninjarchi_core"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"scripts" = "share/ninjarchi/scripts"
+".ninjarchi" = "share/ninjarchi/.ninjarchi"
+"docs" = "share/ninjarchi/docs"
+"docs/DEPENDENCY-MATRIX.md" = "share/ninjarchi/docs/DEPENDENCY-MATRIX.md"
+"docs/WORKFLOW-DIAGRAMS.md" = "share/ninjarchi/docs/WORKFLOW-DIAGRAMS.md"
+"VERSION" = "share/ninjarchi/VERSION"
+"CHANGELOG.md" = "share/ninjarchi/CHANGELOG.md"
+"ninjarchi-codex" = "share/ninjarchi/ninjarchi-codex"
+"ninjarchi-opencode" = "share/ninjarchi/ninjarchi-opencode"
+"ninjarchi-copilot" = "share/ninjarchi/ninjarchi-copilot"
+"ninjarchi-gemini" = "share/ninjarchi/ninjarchi-gemini"

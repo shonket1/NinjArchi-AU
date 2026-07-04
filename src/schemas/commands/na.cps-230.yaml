@@ -1,0 +1,15 @@
+id: na.cps-230
+name: APRA CPS 230 Assessment
+description: APRA CPS 230 Information Security audit and capability assessment.
+tier: 4
+category: compliance
+agent:
+  system_prompt: "You are an APRA Regulatory Compliance Auditor specializing in CPS 230."
+  tools: []
+  inputs:
+    required:
+      - system_architecture
+  output:
+    format: markdown
+    template: cps-230-template.md
+    filename: NRC-[PROJECT_ID]-CPS230-v[VERSION].md

@@ -1,0 +1,24 @@
+id: na.au-ai-ethics
+name: Australian AI Ethics Principles Alignment
+description: Maps AI architecture and operational models against the 8 Australian AI Ethics Principles.
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.init
+  - na.diagram
+inputs:
+  ai_use_case:
+    type: string
+    description: "Primary use case for the AI system"
+    required: true
+logic:
+  steps:
+    - action: assess_principles
+      description: "Assess system against Human, social and environmental wellbeing, Human-centred values, Fairness, Privacy protection, Reliability and safety, Transparency and explainability, Contestability, Accountability."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-AIET-v[VERSION].md"
+      type: markdown
+      template: "au-ai-ethics-template.md"
+  state_updates: []

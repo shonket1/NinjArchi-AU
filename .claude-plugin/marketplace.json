@@ -1,0 +1,34 @@
+{
+  "name": "ninjarchi",
+  "owner": {
+    "name": "shonket1",
+    "email": "shonket1@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "NinjaArchi - Enterprise Architecture Governance & Vendor Procurement Toolkit for Claude Code",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ninjarchi",
+      "source": "./ninjarchi-claude",
+      "description": "68 slash commands for enterprise architecture artifacts, vendor procurement, and Australian Government compliance",
+      "version": "1.3.0",
+      "author": {
+        "name": "shonket1"
+      },
+      "homepage": "https://github.com/shonket1/ninjarchi",
+      "repository": "https://github.com/shonket1/ninjarchi",
+      "license": "MIT",
+      "keywords": [
+        "architecture",
+        "governance",
+        "enterprise",
+        "procurement",
+        "vendor-evaluation",
+        "australian-government"
+      ],
+      "category": "productivity"
+    }
+  ]
+}

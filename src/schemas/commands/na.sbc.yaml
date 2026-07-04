@@ -1,0 +1,49 @@
+id: na.sbc
+name: Strategic Business Case Generation
+description: Create Strategic Business Case (SBC) using NSW Treasury Business Case Guideline (TPG24-29) and Benefits Realisation Framework (TPG24-31)
+tier: 1
+region: au
+category: governance
+dependencies:
+  - na.stakeholders
+inputs:
+  project_id:
+    type: string
+    description: "Project ID or initiative, e.g. '001', 'cloud migration programme'"
+    required: false
+  risk_tier:
+    type: string
+    description: "NSW Treasury Risk Tier (1=high-profile/high-risk, 2=significant, 3=moderate, 4=low risk)"
+    required: false
+  proposal_type:
+    type: string
+    description: "Proposal type: Capital, Recurrent, or Digital"
+    required: false
+logic:
+  steps:
+    - action: read_artifacts
+      description: "Read mandatory STKE artifact, and optional PRIN, RISK, REQ, PLAN artifacts"
+    - action: read_external_docs
+      description: "Read external global policies, NSW Treasury guidelines, and project specific external documents"
+    - action: check_stakeholder_analysis
+      description: "Ensure stakeholder analysis exists to trace benefits to stakeholder goals"
+    - action: interactive_configuration
+      description: "Ask user about options count, risk tier, and level of economic appraisal"
+    - action: generate_sbc
+      description: "Generate comprehensive SBC aligned to NSW Treasury TPG24-29 (Case for Change, Options Analysis, CBA, Financial Analysis, Risk, M&E, Procurement)"
+    - action: generate_benefits_plan
+      description: "Generate Benefits Management Plan aligned to TPG24-31 (9-step framework: Understand, Plan, Manage & Report)"
+    - action: generate_evaluation_framework
+      description: "Generate Monitoring & Evaluation Framework aligned to TPG22-22 (Process, Outcome, Economic Evaluation)"
+    - action: detect_version
+      description: "Check for existing NRC-[PROJECT_ID]-SBC-v*.md and determine version increment"
+    - action: populate_fields
+      description: "Populate document control fields, revision history, and metadata footer"
+    - action: output_summary_only
+      description: "Provide ONLY a concise summary in the response to save token limits, while using write_to_file for the full document"
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-SBC-v[VERSION].md"
+      type: "markdown"
+      template: "sbc-template.md"
+  state_updates: []

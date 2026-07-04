@@ -1,0 +1,38 @@
+id: na.au-nsw-daf
+name: NSW Digital Assurance Framework (DAF) Gateway Readiness
+description: Evaluates project architecture against the 7 DAF risk criteria, predicts Tier classification, and performs a readiness audit for Gateway Reviews.
+tier: 10
+region: au-nsw
+category: AU Gov Compliance
+dependencies:
+  - na.requirements
+  - na.data-model
+  - na.diagram
+inputs:
+  estimated_total_cost:
+    type: string
+    description: "The Estimated Total Cost (ETC) of the project (e.g., $6M)."
+    required: true
+  is_drf_funded:
+    type: string
+    description: "Is the project funded by the Digital Restart Fund? (Yes/No)"
+    required: true
+  target_gateway:
+    type: string
+    description: "Which Gateway Review is the project approaching? (Gate 1-6)"
+    required: true
+logic:
+  steps:
+    - action: assess_eligibility
+      description: "Determine if DAF is mandatory based on >$5M ETC or DRF funding."
+    - action: calculate_weighted_risk
+      description: "Evaluate the architecture across 7 criteria: Change Complexity (25%), Tech Complexity (15%), Agency Capability (15%), Gov Priority (15%), Interface Complexity (10%), Sourcing (10%), Cyber Security (10%)."
+    - action: determine_project_tier
+      description: "Map the risk score and ETC to a Tier (1 to 5). Identify if DARAG/GCIDO escalation is required (Tier 1/2)."
+    - action: gateway_readiness_audit
+      description: "Conduct a gap analysis of the current artifacts against the required evidence for the specified 'target_gateway' (e.g., Gate 3 - Pre-execution)."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-NSW-DAF-v[VERSION].md"
+      type: markdown
+      template: "au-nsw-daf-template.md"

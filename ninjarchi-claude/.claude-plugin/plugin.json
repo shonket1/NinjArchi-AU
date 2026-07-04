@@ -1,0 +1,49 @@
+{
+  "name": "ninjarchi",
+  "version": "4.8.0",
+  "description": "Enterprise Architecture Governance & Vendor Procurement Toolkit - 65 slash commands for generating architecture artifacts",
+  "author": {
+    "name": "TractorJuice",
+    "url": "https://github.com/shonket1"
+  },
+  "repository": "https://github.com/shonket1/ninjarchi",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "monitors": [
+    {
+      "name": "stale-artifact-scan",
+      "command": "bash ${CLAUDE_PLUGIN_ROOT}/scripts/bash/detect-stale-artifacts.sh",
+      "description": "Detect NinjaArchi artifacts with overdue reviews or long-unchanged drafts",
+      "when": "always"
+    }
+  ],
+  "userConfig": {
+    "GOOGLE_API_KEY": {
+      "title": "Google API Key",
+      "description": "Google API key for the google-developer-knowledge MCP server (optional — leave blank to disable)",
+      "type": "string",
+      "sensitive": true
+    },
+    "DATA_COMMONS_API_KEY": {
+      "title": "Data Commons API Key",
+      "description": "Data Commons API key for the datacommons-mcp MCP server (optional — leave blank to disable)",
+      "type": "string",
+      "sensitive": true
+    },
+    "organisation_name": {
+      "title": "Organisation Name",
+      "description": "Organisation name used in generated Document Control headers (e.g. 'Acme Ltd' or 'HM Revenue & Customs')",
+      "type": "string"
+    },
+    "default_classification": {
+      "title": "Default Classification",
+      "description": "Default document classification: PUBLIC, OFFICIAL, OFFICIAL-SENSITIVE, or SECRET",
+      "type": "string"
+    },
+    "governance_framework": {
+      "title": "Governance Framework",
+      "description": "Default governance framework: 'AU Gov' for Service Standard/Digital Service Standard/ACSC Essential Eight, or 'Generic' for non-government",
+      "type": "string"
+    }
+  }
+}

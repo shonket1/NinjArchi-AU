@@ -1,0 +1,134 @@
+site_name: NinjArchi Documentation
+site_url: https://docs.ninjarchi.presira.ai
+site_description: Sovereign AI for Enterprise Architecture & Governance — Built in Australia
+repo_name: shonket1/ninjarchi
+repo_url: https://github.com/shonket1/ninjarchi
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: green
+      accent: lime
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - content.code.annotate
+    - content.tabs.link
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quickstart Guide: getting-started/quickstart.md
+      - First Architecture: getting-started/first-architecture.md
+  - Command Reference:
+      - adr: commands/adr.md
+      - analyze: commands/analyze.md
+      - au-ai-ethics: commands/au-ai-ethics.md
+      - au-aiaf: commands/au-aiaf.md
+      - au-cdr: commands/au-cdr.md
+      - au-cpr: commands/au-cpr.md
+      - au-data-sovereignty: commands/au-data-sovereignty.md
+      - au-dta: commands/au-dta.md
+      - au-essential8: commands/au-essential8.md
+      - au-irap: commands/au-irap.md
+      - au-ism: commands/au-ism.md
+      - au-nsw-ai: commands/au-nsw-ai.md
+      - au-nsw-daf: commands/au-nsw-daf.md
+      - au-pia: commands/au-pia.md
+      - au-privacy: commands/au-privacy.md
+      - au-soci: commands/au-soci.md
+      - au-tdif: commands/au-tdif.md
+      - au-tga-samd: commands/au-tga-samd.md
+      - austender-search: commands/austender-search.md
+      - aws-research: commands/aws-research.md
+      - aws-resilience: commands/aws-resilience.md
+      - azure-research: commands/azure-research.md
+      - backlog: commands/backlog.md
+      - board-export: commands/board-export.md
+      - buyict: commands/buyict.md
+      - cmdb-export: commands/cmdb-export.md
+      - conformance: commands/conformance.md
+      - cps-230: commands/cps-230.md
+      - data-mesh-contract: commands/data-mesh-contract.md
+      - data-model: commands/data-model.md
+      - datascout: commands/datascout.md
+      - deck: commands/deck.md
+      - devops: commands/devops.md
+      - dfd: commands/dfd.md
+      - diagram: commands/diagram.md
+      - dld-review: commands/dld-review.md
+      - docs-site: commands/docs-site.md
+      - evaluate: commands/evaluate.md
+      - finops: commands/finops.md
+      - framework: commands/framework.md
+      - framework-comparison: commands/framework-comparison.md
+      - gcp-research: commands/gcp-research.md
+      - glossary: commands/glossary.md
+      - health: commands/health.md
+      - hld-review: commands/hld-review.md
+      - init: commands/init.md
+      - maturity-model: commands/maturity-model.md
+      - mlops: commands/mlops.md
+      - narrative: commands/narrative.md
+      - onboard: commands/onboard.md
+      - operationalize: commands/operationalize.md
+      - plan: commands/plan.md
+      - platform-design: commands/platform-design.md
+      - principles: commands/principles.md
+      - principles-compliance: commands/principles-compliance.md
+      - requirements: commands/requirements.md
+      - research: commands/research.md
+      - risk: commands/risk.md
+      - roadmap: commands/roadmap.md
+      - sbc: commands/sbc.md
+      - scaffold-template: commands/scaffold-template.md
+      - stakeholders: commands/stakeholders.md
+      - start: commands/start.md
+      - statement-of-work: commands/statement-of-work.md
+      - strategy: commands/strategy.md
+      - theme-manager: commands/theme-manager.md
+      - traceability: commands/traceability.md
+      - wardley: commands/wardley.md
+  - Examples:
+      - C4 Diagrams: examples/c4-models.md
+      - Threat Models & Gap Analysis: examples/threat-models.md
+      - Risk Register: examples/risk-register.md
+      - Architecture Decision Records: examples/adrs.md
+      - FinOps & Cost Models: examples/cost-models.md
+      - TGA SaMD Governance: examples/tga-governance.md
+  - Governance & Data Sovereignty:
+      - Data Sovereignty: governance/sovereignty.md
+      - Regulatory Frameworks: governance/regulatory.md
+  - Architecture Deep Dives:
+      - Ecosystem Architecture: architecture/ecosystem-architecture.md
+      - Chat App Architecture: architecture/chat-app-architecture.md
+      - Command Dependency Matrix: architecture/dependency-matrix.md
+      - Detailed Logic: architecture/detailed-logic.md
+  - Community:
+      - Contributing: community/contributing.md
+      - Roadmap: community/roadmap.md
+  - About:
+      - About Presira AI: about/presira.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - toc:
+      permalink: true

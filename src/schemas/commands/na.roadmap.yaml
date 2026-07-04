@@ -1,0 +1,25 @@
+id: na.roadmap
+name: Delivery Roadmap
+description: Generates a phased delivery timeline (Alpha, Beta, Live) mapping features to milestones.
+tier: 10
+region: global
+category: Delivery
+dependencies:
+  - na.requirements
+  - na.plan
+inputs:
+  target_launch_date:
+    type: string
+    description: "The estimated Go-Live date for the project."
+    required: true
+logic:
+  steps:
+    - action: analyze_dependencies
+      description: "Analyze the functional requirements to identify logical delivery sequences."
+    - action: generate_phases
+      description: "Group deliverables into standardized phases: Alpha (Proof of Concept), Beta (MVP), and Live."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-ROADMAP-v[VERSION].md"
+      type: markdown
+      template: "roadmap-template.md"

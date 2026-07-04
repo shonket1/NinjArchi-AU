@@ -1,0 +1,15 @@
+id: na.theme-manager
+name: Template Theme Manager
+description: Template customization manager.
+tier: 7
+category: utility
+agent:
+  system_prompt: "You are a NinjaArchi Platform Administrator."
+  tools: []
+  inputs:
+    required:
+      - corporate_branding
+  output:
+    format: markdown
+    template: theme-template.md
+    filename: NRC-[PROJECT_ID]-THEME-v[VERSION].md

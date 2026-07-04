@@ -1,0 +1,23 @@
+id: agent.strike
+name: Remediation Strike
+type: strike
+description: Generates non-blocking correction plans when governance drift is detected.
+trigger_events:
+  - "drift_detected"
+memory_access:
+  read:
+    - "**/*.md"
+  write:
+    - "**/*.md"
+tool_permissions:
+  - "read_file"
+  - "write_file"
+  - "mcp_search"
+logic:
+  steps:
+    - action: "review_drift"
+      description: "Review the gap analysis provided by the Sentry agent."
+    - action: "research_mitigation"
+      description: "Use MCP tools to find compliance mitigation strategies."
+    - action: "generate_correction_plan"
+      description: "Draft a non-blocking Markdown correction plan proposing specific edits to the user."

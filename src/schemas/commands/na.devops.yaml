@@ -1,0 +1,15 @@
+id: na.devops
+name: DevOps Maturity & Pipeline Design
+description: DevOps maturity assessment and CI/CD pipeline design.
+tier: 5
+category: operations
+agent:
+  system_prompt: "You are a Lead Site Reliability Engineer specializing in GitOps and CI/CD automation."
+  tools: []
+  inputs:
+    required:
+      - deployment_strategy
+  output:
+    format: markdown
+    template: devops-template.md
+    filename: NRC-[PROJECT_ID]-DEVOPS-v[VERSION].md

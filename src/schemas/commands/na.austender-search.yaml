@@ -1,0 +1,19 @@
+id: na.austender-search
+name: AusTender Search
+description: Search Australian Government AusTender for existing contracts, panels, and SONs.
+tier: 3
+region: au
+category: procurement
+agent:
+  system_prompt: "You are a Principal Procurement Architect working within the Commonwealth Procurement Rules (CPRs)."
+  tools:
+    - web_search
+  inputs:
+    required:
+      - query
+    optional:
+      - requirements
+  output:
+    format: markdown
+    template: austender-search-template.md
+    filename: NRC-[PROJECT_ID]-AUST-v[VERSION].md

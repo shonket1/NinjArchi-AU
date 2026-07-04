@@ -1,0 +1,30 @@
+# NinjArchi Gitleaks Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# Extends the default ruleset. Add verified false positives to [allowlist]
+# using their fingerprint so they are suppressed in future scans.
+#
+# To add a new allowlisted finding:
+#   1. Run: gitleaks detect --source . --log-opts="--all" --verbose
+#   2. Copy the Fingerprint value from the output
+#   3. Add it to allowlist.commits below with a comment explaining why it is safe
+#
+# ⚠️  NEVER add a real secret fingerprint here. Only add findings that have
+#     been manually verified as documentation placeholders or test fixtures.
+# ─────────────────────────────────────────────────────────────────────────────
+
+title = "NinjArchi Gitleaks Config"
+
+[extend]
+# Use the default gitleaks ruleset as the base
+useDefault = true
+
+[allowlist]
+description = "Verified false positives — documentation placeholders only"
+
+# Commits that contain only documentation placeholder text (not real secrets)
+commits = [
+  # docs/guides/backlog.md line 830 — placeholder "YOUR_TOKEN" in a curl example.
+  # Entropy: 3.12 (real GitHub tokens are ~5.5+). Text was "Authorization: token YOUR_TOKEN".
+  # The line has since been removed from HEAD. Commit: 2025-10-31 by tractorjuice.
+  "30f16dc5e1417b9bb997449865a0026427095eb8",
+]

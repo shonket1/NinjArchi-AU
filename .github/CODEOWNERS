@@ -1,0 +1,24 @@
+# NinjaArchi code ownership
+# https://docs.github.com/en/repositories/managing-your-repositories-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Domain maintainers are auto-requested for review when files in their
+# scope change. They are not required reviewers — the repository owner
+# remains the final approver.
+
+# Default — repo maintainer reviews everything not otherwise scoped.
+*                                              @shonket1
+
+# EU regulatory commands — community-maintained by @thomas-jardinet
+ninjarchi-claude/commands/eu-*.md                 @thomas-jardinet @shonket1
+ninjarchi-claude/templates/eu-*-template.md       @thomas-jardinet @shonket1
+.ninjarchi/templates/eu-*-template.md             @thomas-jardinet @shonket1
+
+# French government commands — community-maintained by @thomas-jardinet
+ninjarchi-claude/commands/fr-*.md                 @thomas-jardinet @shonket1
+ninjarchi-claude/templates/fr-*-template.md       @thomas-jardinet @shonket1
+.ninjarchi/templates/fr-*-template.md             @thomas-jardinet @shonket1
+
+# Austrian government commands — community-maintained by @gtonic (see #304, #320, #333)
+ninjarchi-claude/commands/at-*.md                 @gtonic @shonket1
+ninjarchi-claude/templates/at-*-template.md       @gtonic @shonket1
+.ninjarchi/templates/at-*-template.md             @gtonic @shonket1

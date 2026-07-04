@@ -1,0 +1,16 @@
+id: na.gcp-research
+name: GCP Service Research
+description: Google Cloud Platform service research.
+tier: 4
+category: research
+agent:
+  system_prompt: "You are a Google Cloud Professional Cloud Architect conducting technical evaluations."
+  tools:
+    - web_search
+  inputs:
+    required:
+      - topic
+  output:
+    format: markdown
+    template: gcp-research-template.md
+    filename: NRC-[PROJECT_ID]-GCP-v[VERSION].md

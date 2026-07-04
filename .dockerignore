@@ -1,0 +1,41 @@
+# Root-level .dockerignore — prevents secrets and dev files from entering the build context
+# This protects against the Dockerfile.backend's `COPY . .` instruction accidentally
+# copying sensitive files even if they exist locally.
+
+# Secrets — must never enter a container image
+.env
+.env.*
+.env.local
+.env.production
+.env.staging
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+id_ecdsa
+
+# Internal strategy & marketing docs
+private-strategy/
+Marketing/
+scratch/
+research/
+
+# Git and CI
+.git
+.github
+.gitignore
+
+# Development tooling
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+node_modules/
+.pytest_cache/
+__pycache__/
+*.py[cod]

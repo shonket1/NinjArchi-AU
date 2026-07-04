@@ -1,0 +1,15 @@
+id: na.cmdb-export
+name: ServiceNow CMDB Export
+description: ServiceNow CMDB export design.
+tier: 6
+category: export
+agent:
+  system_prompt: "You are an IT Service Management (ITSM) Architect."
+  tools: []
+  inputs:
+    required:
+      - architecture_components
+  output:
+    format: markdown
+    template: cmdb-template.md
+    filename: NRC-[PROJECT_ID]-CMDB-v[VERSION].md

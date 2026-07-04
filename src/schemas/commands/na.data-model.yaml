@@ -1,0 +1,39 @@
+id: na.data-model
+name: Data Model Generation
+description: Create comprehensive data model with entity relationships, Australian Privacy Principles (APP) compliance, and data governance
+tier: 3
+region: global
+category: design
+dependencies:
+  - na.requirements
+inputs:
+  project_id:
+    type: string
+    description: "Project ID or domain, e.g. '001', 'patient records'"
+    required: false
+logic:
+  steps:
+    - action: read_artifacts
+      description: "Read mandatory REQ artifact and optional STKE, PRIN, SBC, RSCH artifacts"
+    - action: read_external_docs
+      description: "Read external existing schemas and global enterprise data dictionaries"
+    - action: check_requirements
+      description: "Ensure requirements exist to base data models on DR-xxx requirements"
+    - action: extract_requirements
+      description: "Extract DR, NFR-SEC, INT, and BR requirements for data modelling"
+    - action: generate_data_model
+      description: "Generate Data Model including Executive Summary, Mermaid ERD, Entity Catalog, Data Governance Matrix, CRUD Matrix, Integration Mapping, Privacy & Compliance, Data Quality Framework, and Traceability"
+    - action: apply_uk_gov_compliance
+      description: "Apply Government Security Classifications, DTA Data Standards, and ICO Data Protection guidelines if AU Gov context is applicable"
+    - action: detect_version
+      description: "Check for existing NRC-[PROJECT_ID]-DATA-v*.md and determine version increment"
+    - action: populate_fields
+      description: "Populate document control fields, revision history, and metadata footer"
+    - action: output_summary_only
+      description: "Output only a concise summary and write the full document to file to save token limits"
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-DATA-v[VERSION].md"
+      type: "markdown"
+      template: "data-model-template.md"
+  state_updates: []

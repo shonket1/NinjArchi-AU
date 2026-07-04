@@ -1,0 +1,24 @@
+id: na.soci
+name: Security of Critical Infrastructure Act
+description: Evaluates the architecture against the Australian SOCI Act obligations.
+tier: 10
+region: au
+category: AU Critical Infrastructure
+dependencies:
+  - na.au-irap
+  - na.au-essential8
+  - na.au-data-sovereignty
+  - na.cps-230
+  - na.risk
+inputs: {}
+logic:
+  steps:
+    - action: assess_cirmp
+      description: "Map architecture to the 4 pillars of CIRMP and generate a Gap Register."
+    - action: evaluate_asd_reporting
+      description: "Assess telemetry for 12-hour ASD cyber incident reporting."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-SOCI-v[VERSION].md"
+      type: markdown
+      template: "soci-template.md"

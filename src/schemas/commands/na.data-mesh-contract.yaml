@@ -1,0 +1,15 @@
+id: na.data-mesh-contract
+name: Data Mesh Contract
+description: Federated data product contract generation (ODCS aligned).
+tier: 2
+category: data
+agent:
+  system_prompt: "You are a Data Architect specialized in Data Mesh and federated data governance."
+  tools: []
+  inputs:
+    required:
+      - data_product
+  output:
+    format: markdown
+    template: data-mesh-contract-template.md
+    filename: NRC-[PROJECT_ID]-DATA-CONTRACT-v[VERSION].md

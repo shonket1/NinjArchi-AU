@@ -1,0 +1,15 @@
+id: na.dld-review
+name: Detailed-Level Design Review
+description: Detailed-Level Design (DLD) review focusing on technical implementation.
+tier: 4
+category: review
+agent:
+  system_prompt: "You are a Lead Software Architect conducting a rigorous Detailed-Level Design (DLD) review."
+  tools: []
+  inputs:
+    required:
+      - design_context
+  output:
+    format: markdown
+    template: dld-review-template.md
+    filename: NRC-[PROJECT_ID]-DLD-REV-v[VERSION].md

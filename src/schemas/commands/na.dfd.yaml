@@ -1,0 +1,15 @@
+id: na.dfd
+name: Data Flow Diagram (DFD)
+description: Yourdon-DeMarco Data Flow Diagrams with structured analysis notation.
+tier: 2
+category: data
+agent:
+  system_prompt: "You are a Systems Analyst specializing in structured analysis and Data Flow Diagrams (DFDs)."
+  tools: []
+  inputs:
+    required:
+      - system_context
+  output:
+    format: markdown
+    template: dfd-template.md
+    filename: NRC-[PROJECT_ID]-DFD-v[VERSION].md

@@ -1,0 +1,27 @@
+id: na.au-dta
+name: DTA Gate Evidence Generator
+description: Evaluates the architecture against the DTA Digital Service Standard for gate reviews.
+tier: 10
+region: au
+category: AU Gov Compliance
+dependencies:
+  - na.requirements
+  - na.diagram
+inputs:
+  gate_phase:
+    type: string
+    description: "The DTA phase (Discovery, Alpha, Beta, Live)"
+    required: true
+logic:
+  steps:
+    - action: review_criteria
+      description: "Load DTA Digital Service Standard criteria."
+    - action: evaluate_architecture
+      description: "Assess the architecture against the criteria for the specified gate phase."
+    - action: generate_evidence
+      description: "Compile the gate evidence report."
+outputs:
+  artifacts:
+    - filename: "NRC-[PROJECT_ID]-DTA-v[VERSION].md"
+      type: markdown
+      template: "au-dta-gate-evidence.md"
