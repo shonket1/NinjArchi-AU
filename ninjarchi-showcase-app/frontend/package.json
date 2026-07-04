@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@xyflow/react": "^12.3.6",
+    "@xyflow/react": "^12.11.1",
     "lucide-react": "^1.23.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
